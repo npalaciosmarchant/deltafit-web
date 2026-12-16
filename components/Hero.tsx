@@ -3,14 +3,14 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import HeroVideo from "./HeroVideo";
 import { MaskLines } from "./Reveal";
-import { DeltaOutline, Arrow } from "./Delta";
+import { DeltaOutline, LogoOutline, Arrow } from "./Delta";
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-25%"]);
-  const deltaRotate = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const logoY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
 
   return (
     <section ref={ref} id="inicio" className="grain relative flex min-h-[100svh] items-end overflow-hidden bg-carbon pb-16 pt-28 md:pb-20">
@@ -30,9 +30,9 @@ export default function Hero() {
       </motion.div>
 
       {/* Deltas decorativos */}
-      <motion.div style={{ rotate: deltaRotate }} className="pointer-events-none absolute right-[8%] top-[16%] hidden w-[22vw] max-w-[340px] text-lime md:block">
-        <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1, duration: 1 }}>
-          <DeltaOutline stroke={2} />
+      <motion.div style={{ y: logoY }} className="pointer-events-none absolute right-[8%] top-[16%] hidden w-[22vw] max-w-[340px] text-lime md:block">
+        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1, duration: 1 }}>
+          <LogoOutline stroke={2} className="drop-shadow-[0_0_18px_rgba(212,255,0,0.35)]" />
         </motion.div>
       </motion.div>
       <motion.div
