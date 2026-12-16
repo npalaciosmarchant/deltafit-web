@@ -111,8 +111,16 @@ export default function Footer() {
         </div>
       </div>
 
-      <div aria-hidden className="display pointer-events-none -mb-[2.5vw] select-none whitespace-nowrap text-center text-[21vw] leading-[0.8] text-white/[0.04]">
-        Delta Fit
+      <div className="relative">
+        <div aria-hidden className="display pointer-events-none -mb-[2.5vw] select-none whitespace-nowrap text-center text-[21vw] leading-[0.8] text-white/[0.04]">
+          Delta Fit
+        </div>
+        {/* Crédito del desarrollador */}
+        <p className="relative px-5 pb-24 pt-4 text-center text-xs text-white/40 md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 md:pb-0 md:pt-0">
+          Creado por <span className="font-semibold text-white/60">PALMA TECH</span>
+          <span className="mx-2 text-lime">·</span>
+          <a href="mailto:n.palacios.marchant@gmail.com" className="hover:text-lime">n.palacios.marchant@gmail.com</a>
+        </p>
       </div>
     </footer>
   );
