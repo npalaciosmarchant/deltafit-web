@@ -10,7 +10,10 @@ export default function Community() {
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const [paused, setPaused] = useState(false);
-  const total = testimonials.length;
+  // Solo se muestran testimonios reales (placeholder: false). Si no hay, se oculta el carrusel.
+  const real = testimonials.filter((x) => !x.placeholder);
+  const showTestimonials = real.length > 0;
+  const total = Math.max(real.length, 1);
 
   const go = useCallback(
     (d: number) => {
@@ -21,12 +24,12 @@ export default function Community() {
   );
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !showTestimonials) return;
     const t = setInterval(() => go(1), 6000);
     return () => clearInterval(t);
-  }, [go, paused]);
+  }, [go, paused, showTestimonials]);
 
-  const t = testimonials[index];
+  const t = real[index] ?? real[0];
 
   return (
     <section id="comunidad" className="relative overflow-hidden bg-mist py-24 text-carbon md:py-36">
@@ -42,6 +45,7 @@ export default function Community() {
 
         <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Carrusel de testimonios */}
+          {showTestimonials && t && (
           <div
             className="lg:col-span-7"
             onMouseEnter={() => setPaused(true)}
@@ -93,7 +97,7 @@ export default function Community() {
 
             <div className="mt-5 flex items-center justify-between">
               <div className="flex gap-2" role="tablist" aria-label="Seleccionar testimonio">
-                {testimonials.map((_, i) => (
+                {real.map((_, i) => (
                   <button
                     key={i}
                     role="tab"
@@ -124,8 +128,10 @@ export default function Community() {
             </div>
           </div>
 
+          )}
+
           {/* Instagram */}
-          <div className="lg:col-span-5">
+          <div className={showTestimonials ? "lg:col-span-5" : "lg:col-span-12"}>
             <div className="mb-5 flex items-center justify-between">
               <a href={igLink()} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
                 <InstagramIcon className="h-6 w-6" />
@@ -139,11 +145,11 @@ export default function Community() {
               INSTAGRAM: reemplaza esta grilla por un widget (Behold, Elfsight, SnapWidget)
               o por publicaciones embebidas oficiales. Mientras tanto, cada foto enlaza al perfil.
             */}
-            <ul className="grid grid-cols-3 gap-2">
+            <ul className={`grid grid-cols-3 gap-2 ${showTestimonials ? "" : "md:grid-cols-6"}`}>
               {communityPhotos.map((src, i) => (
                 <li key={src}>
                   <a href={igLink()} target="_blank" rel="noopener noreferrer" aria-label={`Ver publicación ${i + 1} en Instagram`} className="group relative block aspect-square overflow-hidden bg-graphite">
-                    <Photo src={src} alt="" sizes="(min-width: 1024px) 14vw, 33vw" className="transition-transform duration-700 group-hover:scale-110" />
+                    <Photo src={src} alt="" sizes={showTestimonials ? "(min-width: 1024px) 14vw, 33vw" : "(min-width: 768px) 16vw, 33vw"} className="transition-transform duration-700 group-hover:scale-110" />
                     <span className="absolute inset-0 grid place-items-center bg-carbon/60 text-lime opacity-0 transition-opacity group-hover:opacity-100">
                       <InstagramIcon className="h-7 w-7" />
                     </span>
