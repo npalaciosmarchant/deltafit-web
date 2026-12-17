@@ -89,7 +89,7 @@ export default function Compartir({ r, fecha, tituloInicial }: { r: ResumenDia; 
         <Boton chico icono="enviar" disabled={!archivo} onClick={compartir}>Compartir</Boton>
       </div>}
       <div role="radiogroup" aria-label="Formato" className="grid grid-cols-3 border border-white/15 p-1">{([["sticker", "Sticker"], ["historia", "Historia"], ["publicacion", "Publicación"]] as const).map(([v, t]) => <button key={v} type="button" role="radio" aria-checked={formato === v} onClick={() => setFormato(v)} className={`min-h-11 text-sm font-bold ${formato === v ? "bg-white text-carbon" : "text-white/65"}`}>{t}</button>)}</div>
-      <Entrada etiqueta="Título" value={titulo} maxLength={40} onChange={(e) => setTitulo(e.target.value)} />
+      <Entrada etiqueta="Título" value={titulo} maxLength={60} onChange={(e) => setTitulo(e.target.value)} />
       <div>{r.marcas.length > 0 && <Casilla checked={marca} onChange={(e) => setMarca(e.target.checked)}>Mostrar mi nuevo máximo</Casilla>}{r.volumen > 0 && <Casilla checked={volumen} onChange={(e) => setVolumen(e.target.checked)}>Mostrar el peso total levantado</Casilla>}</div>
       <p className="text-sm text-white/55">{sticker ? "¿No aparece Pegar? Guarda la imagen y agrégala en la historia como sticker de foto." : "La foto se queda en tu teléfono: Delta Fit no la guarda."} {archivo && <button type="button" onClick={sticker ? compartir : descargar} className="font-semibold text-lime underline underline-offset-4">{sticker ? "Guardar imagen" : "Descargar imagen"}</button>}</p>
     </div>

@@ -25,14 +25,16 @@ export async function dibujarSticker(lienzo: HTMLCanvasElement, r: ResumenDia, o
   await letras();
   const W = 900, max = o.marca ? r.marcas[0] : undefined;
   const datos = [r.minutos ? ["Tiempo en el gym", duracion(r.minutos)] : null, r.kcal ? ["Kcal aprox.", numero(r.kcal, 0)] : null, o.volumen && r.volumen ? ["Peso total", `${numero(r.volumen, 0)} kg`] : null].filter((d) => d !== null);
-  lienzo.width = W; lienzo.height = 130 + datos.length * 206 + (max ? 206 : 0) + 430;
+  const [, antes, grupo] = o.titulo.match(/^(entrenamiento de) (.+)$/i) ?? [, "", o.titulo], alto = antes ? 84 : 0; // en dos líneas: el grupo queda grande
+  lienzo.width = W; lienzo.height = 130 + alto + datos.length * 206 + (max ? 206 : 0) + 430;
   const c = lienzo.getContext("2d")!;
   c.textAlign = "center";
   // Sombra suave: se lee sobre fotos claras y oscuras.
   c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 18; c.shadowOffsetY = 3;
   const texto = (t: string, y: number, fuente: (n: number) => string, n: number, color = "#fff") => { c.font = fuente(n); while (c.measureText(t).width > W - 60 && n > 30) c.font = fuente(--n); c.fillStyle = color; c.fillText(t, W / 2, y); };
-  texto(o.titulo.toUpperCase(), 104, ANTON, 88, GRIS_CLARO);
-  let y = 130;
+  if (antes) texto(antes.toUpperCase(), 76, ANTON, 62, GRIS_CLARO);
+  texto(grupo.toUpperCase(), 104 + alto, ANTON, 88, GRIS_CLARO);
+  let y = 130 + alto;
   const dato = (t: string, v: string, n = 124) => { texto(t, y + 56, COND, 44); texto(v, y + 182, ANTON, n); y += 206; };
   for (const [t, v] of datos) dato(t, v);
   if (max) dato(`Nuevo máximo · ${max.ejercicio_nombre}`, max.kg > 0 ? `${numero(max.kg, 2)} kg × ${max.reps}` : `${max.reps} repeticiones`, 92);
