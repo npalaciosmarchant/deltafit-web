@@ -14,7 +14,7 @@ export default function Privacidad() {
       <h1 className="display mt-6 text-5xl text-white">Política de privacidad</h1>
       <p className="mt-4">Esta política explica cómo la app Delta Fit (web y Android) usa los datos de los socios del gimnasio Delta Fit, Av. 18 de Septiembre N°3731, Chépica, Chile. Contacto: <a href={`mailto:${CORREO}`} className="text-lime underline underline-offset-4">{CORREO}</a>.</p>
       <h2>Qué guardamos</h2>
-      <p>Tu nombre, correo, teléfono y foto de perfil; tu membresía y los pagos que registra el gimnasio; tus rutinas y lo que anotas al entrenar; tus ingresos y salidas del gimnasio, y tu plan nutricional. Si lo autorizas, también tus medidas, objetivos y fotos de progreso. Si activas los avisos, guardamos el identificador que necesita tu teléfono para recibirlos.</p>
+      <p>Tu nombre, correo, teléfono, fecha de nacimiento, contacto de emergencia y foto de perfil; tu membresía y los pagos que registra el gimnasio; tus rutinas y lo que anotas al entrenar; tus ingresos y salidas del gimnasio, y tu plan nutricional. Si lo autorizas, también tus medidas, objetivos y fotos de progreso. Si activas los avisos, guardamos el identificador que necesita tu teléfono para recibirlos.</p>
       <p className="mt-2">La app no usa tu ubicación, no muestra publicidad y no pide datos de tarjetas.</p>
       <h2>Para qué</h2>
       <p>Para administrar tu membresía, entregarte tus planes, mostrarte tu avance y avisarte de novedades y vencimientos. No vendemos tus datos ni los usamos para publicidad de terceros.</p>
