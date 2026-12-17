@@ -1,6 +1,6 @@
 plugins { id "com.android.application" }
 
-// Valores que no van en el código: llegan como variables de entorno (secrets de GitHub).
+// Valores que no van en el código: llegan como variables de entorno (GitHub o compilar.ps1).
 def env = { String k -> System.getenv(k) ?: "" }
 
 android {
@@ -11,7 +11,7 @@ android {
         minSdk 28
         targetSdk 36
         versionCode((env("NUMERO_VERSION") ?: "1") as int)
-        versionName "1.0.${versionCode}"
+        versionName "1.0"
         resValue "string", "facebook_app_id", env("FACEBOOK_APP_ID")
     }
     signingConfigs {

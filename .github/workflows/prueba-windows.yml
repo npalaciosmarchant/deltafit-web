@@ -1,0 +1,27 @@
+name: Prueba Windows
+on: { push: { branches: [android] } }
+jobs:
+  w:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - shell: cmd
+        env: { FIRMA_CLAVE: solo-prueba-123 }
+        run: |
+          mkdir "C:\Con Espacio"
+          xcopy /e /i /q android "C:\Con Espacio\delta-fit-android"
+          cd /d "C:\Con Espacio\delta-fit-android"
+          echo 123456> facebook-app-id.txt
+          call 1-crear-clave.bat < nul
+          call 2-compilar.bat < nul
+          dir "C:\Con Espacio" "C:\Con Espacio\clave-delta-fit"
+      - shell: pwsh
+        run: |
+          $apk = (Get-ChildItem "C:\Con Espacio\*.apk")[0].FullName; $aab = (Get-ChildItem "C:\Con Espacio\*.aab")[0].FullName
+          $bt = (Get-ChildItem "$env:ANDROID_HOME\build-tools" | Sort-Object Name | Select-Object -Last 1).FullName
+          & "$bt\apksigner.bat" verify --print-certs $apk
+          & "$bt\aapt2.exe" dump badging $apk | Select-String "package:|targetSdk"
+          & "$bt\aapt2.exe" dump resources $apk | Select-String "facebook_app_id" -Context 0,1
+          keytool -printcert -file "C:\Con Espacio\clave-delta-fit\certificado.pem" | Select-String SHA256
