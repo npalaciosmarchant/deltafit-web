@@ -1,10 +1,17 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "cl.deltafit.app",
-      "sha256_cert_fingerprints": ["CD:E6:D3:12:DD:7B:37:71:33:D1:35:7F:87:83:C2:13:5D:F3:07:11:CF:5B:34:27:27:16:47:1D:FD:27:8F:9A"]
+      "sha256_cert_fingerprints": [
+        "CD:E6:D3:12:DD:7B:37:71:33:D1:35:7F:87:83:C2:13:5D:F3:07:11:CF:5B:34:27:27:16:47:1D:FD:27:8F:9A",
+        "27:6C:79:63:FB:30:97:7E:39:2B:AE:91:B6:51:1B:55:B1:10:C9:97:4B:D7:0D:2F:9A:1A:FF:78:DC:8A:51:34",
+        "1E:02:27:0C:EB:94:C6:E1:FC:13:E4:DF:DE:77:C5:61:53:F8:1A:24:21:26:62:F5:1A:D5:B6:B0:4F:34:35:33",
+        "E9:AC:AE:B9:90:9B:74:EE:7C:58:6E:41:C4:F8:17:1E:B7:62:0C:61:B2:0F:DF:6B:DE:BD:74:0D:2C:5E:66:76"
+      ]
     }
   }
 ]
