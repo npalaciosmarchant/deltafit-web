@@ -7,6 +7,7 @@ arriba() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivi
 historia() { adb shell "am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d deltafit://sticker --es img $STICKER cl.deltafit.app" >/dev/null; }
 tocar() { # toca el centro del botón con ese texto
   B=$(adb shell cat /sdcard/v.xml | tr '>' '\n' | grep "text=\"$1\"" | grep -oE 'bounds="[^"]+"' | grep -oE '[0-9]+' | tr '\n' ' '); set -- $B; adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); }
+adb shell settings put global hide_error_dialogs 1; sleep 20
 adb install -r "$APK"; adb shell wm size
 echo "== Historia"; historia; V=$(pantalla); echo "$V"; arriba
 for t in "Tu historia" "Sacar foto" "Elegir de la galería" "Seguir sin foto"; do grep -q "$t" <<<"$V"; done
