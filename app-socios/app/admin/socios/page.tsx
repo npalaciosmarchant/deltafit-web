@@ -1,7 +1,7 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
-import EnlaceAcceso from "@/components/admin/EnlaceAcceso";
+import EnlaceAcceso, { ContrasenaSocio } from "@/components/admin/EnlaceAcceso";
 import { Boton, Datos, Enlace, Entrada, EstadoSocio, Etiqueta, Foto, Selector, Tabla, Titulo, Vacio, Ventana } from "@/components/ui";
 import { useGuardar, useSocios } from "@/lib/consultas";
 import { ESTADOS, fecha } from "@/lib/formato";
@@ -16,6 +16,7 @@ function Socios() {
   const [plan, setPlan] = useState("");
   const [nuevo, setNuevo] = useState(q.get("nuevo") === "1");
   const [creado, setCreado] = useState<{ id: string; enlace?: string; nombre: string; email: string; telefono: string } | null>(null);
+  const [clave, setClave] = useState<{ id: string; nombre: string; email: string; telefono: string | null } | null>(null);
   const estado = q.get("estado") ?? "";
   const crear = useGuardar((d: { nombre: string; email: string; telefono: string }) => llamarFuncion<{ id: string; enlace?: string }>("admin-socios", { accion: "crear", ...d }),
     { listo: (r, d) => { setNuevo(false); setCreado({ ...r, nombre: d.nombre, email: d.email, telefono: d.telefono }); } });
@@ -44,6 +45,7 @@ function Socios() {
               { titulo: "Vence", orden: (s) => s.vence_el ?? "", celda: (s) => <span className="tabular-nums">{fecha(s.vence_el)}</span> },
               { titulo: "Días", derecha: true, orden: (s) => s.dias_restantes ?? -1, celda: (s) => <span className="tabular-nums">{s.dias_restantes ?? "—"}</span> },
               { titulo: "Pago", orden: (s) => s.estado_pago ?? "", celda: (s) => (s.estado_pago && s.estado_pago !== "pagado" ? <Etiqueta tono="ambar">{s.estado_pago}</Etiqueta> : s.estado_pago ? "Al día" : "—") },
+              { titulo: "Acceso", celda: (s) => <Boton chico estilo="borde" className="relative z-10" disabled={!s.activo} aria-label={`Contraseña de ${s.nombre}`} onClick={() => setClave(s)}>Contraseña</Boton> },
             ]} /> : <Vacio titulo="Nadie coincide con la búsqueda" />}
           </>);
       }}</Datos>
@@ -56,6 +58,7 @@ function Socios() {
             <Boton type="submit" className="w-full" cargando={crear.isPending}>Crear y enviar correo</Boton>
           </form>
         </Ventana>)}
+      {clave && <ContrasenaSocio socio={clave} cerrar={() => setClave(null)} />}
       {creado && <EnlaceAcceso {...creado} cerrar={() => setCreado(null)} seguir={<Enlace href={`/admin/ficha/?id=${creado.id}&ver=membresia`} estilo="borde">Asignar plan</Enlace>} />}
     </>
   );

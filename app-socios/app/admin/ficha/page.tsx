@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import EditorNutricion from "@/components/admin/EditorNutricion";
 import EditorRutina from "@/components/admin/EditorRutina";
-import EnlaceAcceso from "@/components/admin/EnlaceAcceso";
+import { ContrasenaSocio } from "@/components/admin/EnlaceAcceso";
 import ListaPlanes from "@/components/admin/ListaPlanes";
 import Membresia, { Pagos, Renovaciones } from "@/components/admin/Membresia";
 import FormPerfil from "@/components/FormPerfil";
@@ -24,17 +24,16 @@ function Cuenta({ p }: { p: Perfil }) {
   const [acceso, setAcceso] = useState(false);
   const [confirmar, setConfirmar] = useState(false);
   const consentimientos = useConsentimientos(p.id).data;
-  const correo = useGuardar(() => llamarFuncion("admin-socios", { accion: "correo", id: p.id }), { listo: () => setAcceso(true) });
   const cambiar = useGuardar(() => llamarFuncion("admin-socios", { accion: p.activo ? "desactivar" : "activar", id: p.id }), { exito: p.activo ? "Cuenta desactivada" : "Cuenta activada", listo: () => setConfirmar(false) });
   return (
     <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
       <Tarjeta><FormPerfil key={p.id} p={p} /></Tarjeta>
       <div className="space-y-5">
-        <Tarjeta><Titulo>Acceso a la app</Titulo><p className="text-sm text-white/70">Envíale un correo para que cree o recupere su contraseña.</p>
-          <div className="mt-4 flex flex-wrap gap-3"><Boton chico disabled={!p.activo} cargando={correo.isPending} onClick={() => correo.mutate()}>Enviar correo</Boton><Boton chico estilo="borde" disabled={!p.activo} onClick={() => setAcceso(true)}>WhatsApp</Boton><Boton chico estilo={p.activo ? "texto" : "borde"} onClick={() => setConfirmar(true)}>{p.activo ? "Desactivar cuenta" : "Activar cuenta"}</Boton></div></Tarjeta>
+        <Tarjeta><Titulo>Acceso a la app</Titulo><p className="text-sm text-white/70">Envíale un enlace de recuperación o modifica su contraseña.</p>
+          <div className="mt-4 flex flex-wrap gap-3"><Boton chico disabled={!p.activo} onClick={() => setAcceso(true)}>Contraseña</Boton><Boton chico estilo={p.activo ? "texto" : "borde"} onClick={() => setConfirmar(true)}>{p.activo ? "Desactivar cuenta" : "Activar cuenta"}</Boton></div></Tarjeta>
         <Tarjeta><Titulo>Autorizaciones</Titulo><ul className="space-y-2 text-sm">{([["datos_personales", "Datos personales"], ["datos_salud", "Progreso físico"]] as const).map(([t, n]) => { const c = vigente(consentimientos, t); return <li key={t} className="flex justify-between gap-3"><span>{n}</span><span className="text-white/65">{c ? `${c.otorgado ? "Autorizado" : "No autorizado"} · ${fecha(c.creado_en)}` : "Pendiente"}</span></li>; })}</ul></Tarjeta>
       </div>
-      {acceso && <EnlaceAcceso id={p.id} nombre={p.nombre} email={p.email} telefono={p.telefono} enviado={correo.isSuccess} cerrar={() => { setAcceso(false); correo.reset(); }} />}
+      {acceso && <ContrasenaSocio socio={p} cerrar={() => setAcceso(false)} />}
       {confirmar && <Confirmar titulo={p.activo ? "¿Desactivar cuenta?" : "¿Activar cuenta?"} texto={p.activo ? `${p.nombre} no podrá entrar a la app ni recibirá avisos. Su historial se conserva.` : `${p.nombre} podrá volver a entrar con su contraseña.`} accion={p.activo ? "Desactivar" : "Activar"} cargando={cambiar.isPending} cerrar={() => setConfirmar(false)} confirmar={() => cambiar.mutate()} />}
     </div>
   );

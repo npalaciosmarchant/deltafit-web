@@ -6,7 +6,7 @@ import { fechaHora } from "@/lib/formato";
 import { Aviso, pedir, supabase } from "@/lib/supabase";
 
 type Registro = { id: number; actor_nombre: string; accion: string; tabla: string; socio_id: string | null; campos: string[] | null; creado_en: string };
-const ACCION: Record<string, string> = { insert: "Creó", update: "Modificó", delete: "Borró", crear_cuenta: "Creó", generar_enlace: "Generó enlace de", enviar_correo: "Envió correo de acceso a", activar_cuenta: "Activó", desactivar_cuenta: "Desactivó" };
+const ACCION: Record<string, string> = { insert: "Creó", update: "Modificó", delete: "Borró", crear_cuenta: "Creó", generar_enlace: "Generó enlace de", cambiar_clave: "Modificó la contraseña de", enviar_correo: "Envió correo de acceso a", activar_cuenta: "Activó", desactivar_cuenta: "Desactivó" };
 const TABLA: Record<string, string> = { perfiles: "perfil", observaciones_internas: "observación", planes: "plan comercial", membresias: "membresía", pagos: "pago", planes_nutricion: "plan nutricional", rutinas: "rutina", mediciones: "medición", objetivos: "objetivo", fotos_progreso: "foto de progreso", ajustes: "ajustes", entrenadores: "entrenador", publicaciones: "publicación", envios: "envío", cuentas: "cuenta" };
 
 export default function PaginaAjustes() {

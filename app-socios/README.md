@@ -67,6 +67,7 @@ La carpeta `/app` está definida en `next.config.mjs` (`basePath`) y en `lib/con
 
 ## Uso diario
 - **Socio nuevo:** Socios → Nuevo socio. Le llega un correo para crear su contraseña; si no lo ve, envíale el enlace por WhatsApp. Luego, Asignar plan.
+- **Contraseña:** Socios → botón Contraseña. Envía un enlace de recuperación (correo o WhatsApp) o define una contraseña nueva. Queda en el registro de cambios.
 - **Renovar:** ficha del socio → Membresía → Renovar. Parte al terminar el plan actual.
 - **Planes:** "Guardar borrador" no lo ve nadie. "Publicar" avisa al socio y pasa el plan anterior a su historial.
 - **Rutinas:** elige el grupo muscular y la lista muestra solo sus ejercicios; con "Otro" escribes uno propio. Las listas están en `lib/ejercicios.ts`. Cada ejercicio se mide en kilos y repeticiones o en minutos. El *esfuerzo* que elige el coach define las calorías.

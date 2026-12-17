@@ -59,6 +59,15 @@ Deno.serve(async (req) => {
       await registrar("generar_enlace", p.id);
       return responder(r);
     }
+    if (p.accion === "clave") {
+      const clave = String(p.clave ?? "");
+      if (clave.length < 8 || clave.length > 72) throw new Aviso("La contraseña debe tener entre 8 y 72 caracteres");
+      // Confirma el correo: si el socio nunca abrió su invitación, igual puede entrar con esta contraseña.
+      const { error } = await servidor.auth.admin.updateUserById(p.id, { password: clave, email_confirm: true });
+      if (error) throw error.code === "weak_password" ? new Aviso("Esa contraseña es muy fácil de adivinar. Elige otra.") : error;
+      await registrar("cambiar_clave", p.id);
+      return responder({ ok: true });
+    }
     if (p.accion === "activar" || p.accion === "desactivar") {
       const activo = p.accion === "activar";
       const { error } = await servidor.auth.admin.updateUserById(p.id, { ban_duration: activo ? "none" : "876000h" });
