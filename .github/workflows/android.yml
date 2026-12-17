@@ -26,8 +26,17 @@ jobs:
         with:
           gradle-version: "8.14.3"
           cache-read-only: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-4.16
       - name: Pruebas
-        run: gradle testDebugUnitTest lintDebug --no-daemon --stacktrace
+        run: | # repite si el servidor de librerías limita las descargas (error 429)
+          for espera in 60 120 0; do
+            gradle testDebugUnitTest lintDebug --no-daemon && exit 0
+            sleep $espera
+          done
+          exit 1
         env:
           FACEBOOK_APP_ID: "123456"
       - name: Versión de prueba
