@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { navLinks } from "@/content/site";
+import { AccessLink } from "./AccessPanel";
 
 
 export default function Navbar() {
@@ -80,6 +81,9 @@ export default function Navbar() {
           >
             Únete ahora
           </a>
+          <AccessLink className="inline-flex min-h-11 items-center border border-white/30 px-4 font-condensed text-[15px] font-bold uppercase tracking-[0.12em] transition hover:border-lime hover:text-lime sm:px-5" onOpen={() => setOpen(false)}>
+            Acceso
+          </AccessLink>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}

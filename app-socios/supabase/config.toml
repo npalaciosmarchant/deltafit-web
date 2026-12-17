@@ -1,0 +1,29 @@
+project_id = "delta-fit"
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "http://localhost:3000/app"
+additional_redirect_urls = ["http://localhost:3000/**", "https://www.deltafit.cl/**"]
+enable_signup = false # las cuentas las crea el administrador
+minimum_password_length = 8
+
+[auth.email]
+otp_expiry = 86400 # el enlace de activación dura 24 horas
+
+# Verifican al llamante en su propio código (las llaves nuevas de Supabase no son JWT).
+[functions.admin-socios]
+verify_jwt = false
+
+[functions.enviar-push]
+verify_jwt = false
+
+# Correos con la marca. En la nube se pegan en Authentication → Emails (README, paso 6).
+[auth.email.template.invite]
+subject = "Crea tu contraseña de Delta Fit"
+content_path = "./supabase/templates/invitacion.html"
+
+[auth.email.template.recovery]
+subject = "Cambia tu contraseña de Delta Fit"
+content_path = "./supabase/templates/recuperacion.html"

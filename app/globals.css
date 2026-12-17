@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../app-socios"; /* la app de socios tiene sus propios estilos */
 
 @theme {
   --color-carbon: #111111;

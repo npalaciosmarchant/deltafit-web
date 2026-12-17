@@ -111,10 +111,10 @@ export const plans = {
   studentNote: "Plan estudiante: consulta por WhatsApp los requisitos para acceder.", // EDITAR si hay requisitos concretos
 };
 
-/** App Delta Fit. EDITAR: enlaces de descarga. Si un enlace queda vacío (""), su botón no se muestra. */
+/** App Delta Fit. EDITAR: enlaces de descarga. Si un enlace queda vacío (""), su botón avisa que la app está en desarrollo. */
 export const app = {
-  appStoreUrl: "https://apps.apple.com/", // EDITAR: enlace de la app en App Store
-  playStoreUrl: "https://play.google.com/store", // EDITAR: enlace de la app en Google Play
+  appStoreUrl: "", // EDITAR: enlace de la app en App Store
+  playStoreUrl: "", // EDITAR: enlace de la app en Google Play
   // Opcional: captura real de la app (ej: "/app-captura.png" en /public). Si se define, reemplaza la maqueta del teléfono.
   screenshot: "",
 };

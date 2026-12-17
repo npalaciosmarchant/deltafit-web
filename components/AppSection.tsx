@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Photo from "./Photo";
+import { AccessLink } from "./AccessPanel";
 import Reveal, { MaskLines } from "./Reveal";
 import { app, clp, plans, programs } from "@/content/site";
 
@@ -24,21 +25,20 @@ function PlayIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function StoreButton({ href, top, label, icon }: { href: string; top: string; label: string; icon: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group inline-flex items-center gap-3 border border-white/25 bg-carbon px-5 py-3 text-white transition hover:border-lime hover:bg-lime hover:text-carbon"
-    >
+function StoreButton({ href, top, label, icon, onPending }: { href: string; top: string; label: string; icon: React.ReactNode; onPending: (store: string) => void }) {
+  const className = "group inline-flex items-center gap-3 border border-white/25 bg-carbon px-5 py-3 text-white transition hover:border-lime hover:bg-lime hover:text-carbon";
+  const content = (
+    <>
       {icon}
       <span className="text-left leading-tight">
         <span className="block text-[11px] opacity-70">{top}</span>
         <span className="block font-condensed text-xl font-bold tracking-wide">{label}</span>
       </span>
-    </a>
+    </>
   );
+  return href
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
+    : <button type="button" onClick={() => onPending(label)} className={className}>{content}</button>;
 }
 
 /** Maqueta de la app (se reemplaza por app.screenshot si existe). */
@@ -133,6 +133,7 @@ function ScaledScreen() {
 }
 
 export default function AppSection() {
+  const [pending, setPending] = useState("");
   return (
     <section id="app" aria-label="App Delta Fit" className="relative overflow-hidden">
       <div className="bg-[linear-gradient(180deg,#f6ffe0_0%,rgb(233,253,175)_100%)] pt-24 md:pt-32">
@@ -146,10 +147,19 @@ export default function AppSection() {
           <MaskLines lines={["Tu gimnasio,", "siempre a mano."]} />
         </h2>
         <Reveal delay={0.15}>
-          <p className="mx-auto mt-6 max-w-md text-lg font-semibold">Descarga la app de Delta Fit y lleva tu entrenamiento contigo, estés donde estés.</p>
+          <p className="mx-auto mt-6 max-w-md text-lg font-semibold">Tu rutina, tu nutrición y tu plan en un solo lugar. Entra desde aquí con tu cuenta de socio.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {app.appStoreUrl && <StoreButton href={app.appStoreUrl} top="Descárgala en" label="App Store" icon={<AppleIcon className="h-7 w-7" />} />}
-            {app.playStoreUrl && <StoreButton href={app.playStoreUrl} top="Disponible en" label="Google Play" icon={<PlayIcon className="h-6 w-6" />} />}
+            <AccessLink className="inline-flex min-h-14 items-center bg-carbon px-8 font-condensed text-lg font-bold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-carbon">Entrar a mi cuenta</AccessLink>
+            <StoreButton href={app.appStoreUrl} top="Descárgala en" label="App Store" icon={<AppleIcon className="h-7 w-7" />} onPending={setPending} />
+            <StoreButton href={app.playStoreUrl} top="Disponible en" label="Google Play" icon={<PlayIcon className="h-6 w-6" />} onPending={setPending} />
+          </div>
+          <div role="status">
+            {pending && (
+              <p className="mx-auto mt-5 max-w-md border-2 border-carbon bg-white px-5 py-4 text-base">
+                <strong className="block font-condensed text-xl font-bold uppercase tracking-wide">En desarrollo</strong>
+                La versión para {pending} aún no está disponible. Mientras tanto, usa la app desde la web con “Entrar a mi cuenta”.
+              </p>
+            )}
           </div>
         </Reveal>
       </div>

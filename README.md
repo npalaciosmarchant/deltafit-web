@@ -1,12 +1,17 @@
-# Delta Fit — Landing page
+# Delta Fit — Página web y app de socios
 
 Next.js 16 · React 19 · Tailwind CSS 4 · Framer Motion.
 
+- **Página** (esta carpeta): www.deltafit.cl
+- **App de socios y administración** (`app-socios/`): www.deltafit.cl/app/. Tiene su propio [README](app-socios/README.md).
+- El botón **Acceso** abre el panel para entrar (`components/AccessPanel.tsx`). También se abre con www.deltafit.cl/#acceso.
+
 ## Correr en local
+Copia `.env.example` como `.env.local` y completa los tres valores (ver el README de la app).
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # build de producción
+npm run dev      # página: http://localhost:3000 · app: http://localhost:3000/app/
+npm run export   # versión para publicar, con la app incluida, en out/
 ```
 
 ## Editar contenido

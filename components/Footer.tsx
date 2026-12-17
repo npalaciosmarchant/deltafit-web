@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AccessLink } from "./AccessPanel";
 import { InstagramIcon, WhatsAppIcon } from "./Delta";
 import { igLink, navLinks, site, waLink } from "@/content/site";
 
@@ -104,7 +105,8 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <AccessLink className="hover:text-white">Acceso socios</AccessLink>
             <a href="/privacidad" className="hover:text-white">Políticas de privacidad</a>
             <span>© {new Date().getFullYear()} Delta Fit</span>
           </div>

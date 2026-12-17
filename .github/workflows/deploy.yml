@@ -26,6 +26,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run export
+        env: # Settings → Secrets and variables → Actions
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          NEXT_PUBLIC_VAPID_PUBLICA: ${{ secrets.VAPID_PUBLICA }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

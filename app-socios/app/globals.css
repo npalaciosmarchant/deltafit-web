@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Mismos colores y tipografías de www.deltafit.cl */
+@theme {
+  --color-carbon: #111111;
+  --color-graphite: #252525;
+  --color-lime: #d4ff00;
+  --color-mist: #f2f2f2;
+  --color-panel: #1a1a1a;
+  --color-alerta: #ffb020;
+  --color-peligro: #ff6b6b;
+
+  --font-display: "Anton", "Oswald", Impact, sans-serif;
+  --font-condensed: "Barlow Condensed", "Oswald", sans-serif;
+  --font-sans: "Manrope Variable", "Inter", system-ui, sans-serif;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--color-carbon);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--color-lime); color: var(--color-carbon); }
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; }
+
+@layer utilities {
+  .display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 1; letter-spacing: -0.005em; }
+  .eyebrow { font-family: var(--font-condensed); font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; }
+  .sin-barra { scrollbar-width: none; }
+  .sin-barra::-webkit-scrollbar { display: none; }
+  /* App instalada: respeta el notch y la barra de gestos */
+  .seguro-arriba { padding-top: env(safe-area-inset-top); }
+  .seguro-abajo { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+@layer base {
+  input, select, textarea { color-scheme: dark; font-size: 16px; } /* 16px evita el zoom automático en iPhone */
+  option { background: var(--color-graphite); color: #fff; }
+  button, select, summary { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
