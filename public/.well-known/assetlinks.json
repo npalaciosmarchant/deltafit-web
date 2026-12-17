@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cl.deltafit.app",
+      "sha256_cert_fingerprints": ["CD:E6:D3:12:DD:7B:37:71:33:D1:35:7F:87:83:C2:13:5D:F3:07:11:CF:5B:34:27:27:16:47:1D:FD:27:8F:9A"]
+    }
+  }
+]
