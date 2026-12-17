@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { enAndroid, enlaceHistoria } from "@/lib/android";
 import { duracion, type ResumenDia } from "@/lib/entrenar";
 import { fechaCorta } from "@/lib/formato";
 import { dibujarSticker, dibujarTarjeta, MEDIDAS, type Ajuste, type Formato } from "@/lib/tarjeta";
@@ -23,12 +24,13 @@ export default function Compartir({ r, fecha, tituloInicial }: { r: ResumenDia; 
   const [volumen, setVolumen] = useState(true);
   const [marca, setMarca] = useState(true);
   const [archivo, setArchivo] = useState<File | null>(null); // listo de antemano: el iPhone exige compartir en el mismo toque
+  const [enlace, setEnlace] = useState<string | null>(); // en la app de Android: sticker directo a historias
 
   const sticker = formato === "sticker";
 
   useEffect(() => {
     let vigente = true;
-    setArchivo(null);
+    setArchivo(null); setEnlace(undefined);
     const opciones = { titulo: titulo.trim() || "Entrenamiento", fecha: fechaCorta(fecha), volumen, marca };
     const tipo = formato === "sticker" ? "image/png" : "image/jpeg"; // solo PNG conserva la transparencia
     const nuevo = document.createElement("canvas");
@@ -38,7 +40,11 @@ export default function Compartir({ r, fecha, tituloInicial }: { r: ResumenDia; 
       l.width = nuevo.width; l.height = nuevo.height;
       l.getContext("2d")!.drawImage(nuevo, 0, 0);
     }).catch((e) => avisar(mensajeError(e), "error"));
-    const t = setTimeout(() => lienzo.current?.toBlob((b) => { if (vigente && b) setArchivo(new File([b], `delta-fit-${fecha}.${tipo === "image/png" ? "png" : "jpg"}`, { type: tipo })); }, tipo, 0.92), 450);
+    const t = setTimeout(() => {
+      const l = lienzo.current;
+      if (l && formato === "sticker" && enAndroid()) enlaceHistoria(l).then((e) => { if (vigente) setEnlace(e); }, () => { if (vigente) setEnlace(null); });
+      l?.toBlob((b) => { if (vigente && b) setArchivo(new File([b], `delta-fit-${fecha}.${tipo === "image/png" ? "png" : "jpg"}`, { type: tipo })); }, tipo, 0.92);
+    }, 450);
     return () => { vigente = false; clearTimeout(t); };
   }, [r, foto, formato, ajuste, titulo, volumen, marca, fecha]);
 
@@ -77,7 +83,10 @@ export default function Compartir({ r, fecha, tituloInicial }: { r: ResumenDia; 
         onPointerDown={(e) => { if (conFoto) { e.currentTarget.setPointerCapture(e.pointerId); toque.current = { x: e.clientX, y: e.clientY, a: ajuste }; } }} onPointerMove={mover} onPointerUp={() => { toque.current = null; }} onPointerCancel={() => { toque.current = null; }} />
       <input ref={elegir} type="file" accept="image/*" className="hidden" aria-label="Elegir foto para compartir" onChange={(e) => { cargar(e.target.files?.[0]); e.target.value = ""; }} />
       {conFoto && <label className="mx-auto block max-w-[20rem] text-sm text-white/65">Arrastra la foto para acomodarla. Acercar:<input type="range" min={1} max={3} step={0.02} value={ajuste.zoom} onChange={(e) => setAjuste({ ...ajuste, zoom: Number(e.target.value) })} className="mt-1 min-h-11 w-full accent-[#d4ff00]" /></label>}
-      {sticker ? <>
+      {sticker && enAndroid() ? <>
+        <Boton className="w-full" icono="enviar" disabled={!archivo || enlace === undefined} onClick={() => { if (enlace) location.href = enlace; else aHistorias(); }}>Compartir en historias</Boton>
+        <p className="text-sm text-white/75">Saca una foto o elige una, y tu sticker queda puesto en la historia de Instagram.</p>
+      </> : sticker ? <>
         <Boton className="w-full" icono="copiar" disabled={!archivo} onClick={aHistorias}>Copiar y abrir Instagram</Boton>
         <ol className="list-decimal space-y-1 pl-5 text-sm text-white/75 marker:font-bold marker:text-lime">
           <li>Saca la foto en tu historia, o elige una.</li>
@@ -91,7 +100,7 @@ export default function Compartir({ r, fecha, tituloInicial }: { r: ResumenDia; 
       <div role="radiogroup" aria-label="Formato" className="grid grid-cols-3 border border-white/15 p-1">{([["sticker", "Sticker"], ["historia", "Historia"], ["publicacion", "Publicación"]] as const).map(([v, t]) => <button key={v} type="button" role="radio" aria-checked={formato === v} onClick={() => setFormato(v)} className={`min-h-11 text-sm font-bold ${formato === v ? "bg-white text-carbon" : "text-white/65"}`}>{t}</button>)}</div>
       <Entrada etiqueta="Título" value={titulo} maxLength={60} onChange={(e) => setTitulo(e.target.value)} />
       <div>{r.marcas.length > 0 && <Casilla checked={marca} onChange={(e) => setMarca(e.target.checked)}>Mostrar mi nuevo máximo</Casilla>}{r.volumen > 0 && <Casilla checked={volumen} onChange={(e) => setVolumen(e.target.checked)}>Mostrar el peso total levantado</Casilla>}</div>
-      <p className="text-sm text-white/55">{sticker ? "¿No aparece Pegar? Guarda la imagen y agrégala en la historia como sticker de foto." : "La foto se queda en tu teléfono: Delta Fit no la guarda."} {archivo && <button type="button" onClick={sticker ? compartir : descargar} className="font-semibold text-lime underline underline-offset-4">{sticker ? "Guardar imagen" : "Descargar imagen"}</button>}</p>
+      <p className="text-sm text-white/55">{sticker && enAndroid() ? "También puedes guardar la imagen." : sticker ? "¿No aparece Pegar? Guarda la imagen y agrégala en la historia como sticker de foto." : "La foto se queda en tu teléfono: Delta Fit no la guarda."} {archivo && <button type="button" onClick={sticker ? compartir : descargar} className="font-semibold text-lime underline underline-offset-4">{sticker ? "Guardar imagen" : "Descargar imagen"}</button>}</p>
     </div>
   );
 }

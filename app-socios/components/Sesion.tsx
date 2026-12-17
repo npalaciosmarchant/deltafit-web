@@ -1,5 +1,6 @@
 "use client";
 import type { User } from "@supabase/supabase-js";
+import "@/lib/android"; // al abrir: recuerda si viene de la app de Android
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import { onlineManager, QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";

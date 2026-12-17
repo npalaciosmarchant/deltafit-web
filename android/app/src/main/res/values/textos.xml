@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Delta Fit</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://www.deltafit.cl\"}}]</string>
+    <string name="titulo">Tu historia</string>
+    <string name="detalle">Elige la foto de fondo. En Instagram podrás mover el sticker.</string>
+    <string name="sacar">Sacar foto</string>
+    <string name="elegir">Elegir de la galería</string>
+    <string name="sin_foto">Seguir sin foto</string>
+    <string name="sin_instagram">Instagram no está disponible. Elige dónde compartir.</string>
+    <string name="error">No se pudo preparar la imagen. Intenta de nuevo.</string>
+    <string name="sin_camara">No se pudo abrir la cámara.</string>
+</resources>
