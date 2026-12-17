@@ -18,7 +18,7 @@ export const site = {
     whatsappDisplay: "+56 9 5939 4187",
     whatsappMessage: "Hola Delta Fit, quiero información para inscribirme.",
     instagram: "deltafitcl",
-    email: "contacto@deltafit.cl", // EDITAR
+    email: "franconavarro841@gmail.com", // EDITAR
     address: "Av. 18 de Septiembre N°3731",
     reference: "Detrás del Centro de Salud Integral Chépica",
     city: "Chépica, Chile", // EDITAR si la comuna es otra

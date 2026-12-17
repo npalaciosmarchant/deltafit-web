@@ -14,7 +14,7 @@ export default function Privacidad() {
         <p>En {site.name} respetamos tu privacidad. El contacto desde esta página se realiza a través de WhatsApp, Instagram o correo electrónico, plataformas que tienen sus propias políticas de privacidad. Si eres socio y entras a tu cuenta, rige además la <a className="text-lime" href="/app/privacidad/">política de la app</a>.</p>
         <p>Los datos que nos compartas voluntariamente (nombre, teléfono, correo) se usarán solo para responder tus consultas y gestionar tu inscripción. No los vendemos ni los cedemos a terceros.</p>
         <p>Puedes solicitar el acceso, rectificación o eliminación de tus datos escribiendo a <a className="text-lime" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
-        <p className="text-sm text-white/40">Última actualización: por definir.</p>
+        <p className="text-sm text-white/40">Última actualización: 17 de diciembre de 2026.</p>
       </div>
     </main>
   );
