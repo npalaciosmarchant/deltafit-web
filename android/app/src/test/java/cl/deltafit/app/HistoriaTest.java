@@ -11,6 +11,9 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.core.content.FileProvider;
+
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -24,12 +27,22 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.lang.reflect.Field;
+import java.util.Map;
 
 /** El recorrido completo: enlace real de la web → sticker → foto → Instagram. */
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = {30, 36})
 public class HistoriaTest {
+    /** Cada prueba usa otra carpeta, pero FileProvider guarda la primera. */
+    @Before
+    public void olvidarCarpetas() throws Exception {
+        Field f = FileProvider.class.getDeclaredField("sCache");
+        f.setAccessible(true);
+        ((Map<?, ?>) f.get(null)).clear();
+    }
+
     private static String enlace() throws Exception {
         try (InputStream e = HistoriaTest.class.getResourceAsStream("/enlace.txt"); ByteArrayOutputStream s = new ByteArrayOutputStream()) {
             byte[] b = new byte[8192];

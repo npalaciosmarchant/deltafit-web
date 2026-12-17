@@ -24,7 +24,10 @@ android {
     }
     buildTypes { release { signingConfig signingConfigs.findByName("release") } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    testOptions { unitTests.includeAndroidResources = true }
+    testOptions { unitTests {
+        includeAndroidResources = true
+        all { testLogging { exceptionFormat "full"; events "passed", "failed" } }
+    } }
 }
 
 dependencies {
