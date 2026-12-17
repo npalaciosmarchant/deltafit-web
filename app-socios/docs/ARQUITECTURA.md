@@ -66,7 +66,7 @@ Sin duplicados por tres vías: clave única por socio y evento, lote tomado por 
 - **Máximo:** más peso que cualquier día anterior en ese ejercicio, o más repeticiones con un peso ya usado (si no las había hecho con más peso). La primera vez solo queda de referencia. Reconoce el ejercicio por su nombre, aunque cambie la rutina. Si se corrige un valor, se recalcula.
 - **Calorías (aproximadas):** `MET × 3,5 × peso corporal / 200 × minutos`. En fuerza, los minutos salen de las series: 4 segundos por repetición más el descanso. MET del [Compendium of Physical Activities 2024](https://pacompendium.com/conditioning-exercise): fuerza 3,5 / 5 / 6. En cardio se usan 5 / 7 / 9 como niveles generales. Sin peso registrado o sin autorización, se usan 70 kg.
 - **Visitas:** si el socio olvida marcar la salida, se cierra sola a las 5 horas como *estimada* y puede corregirla.
-- **Imagen para Instagram:** se dibuja en el teléfono (`lib/tarjeta.ts`). La foto no se sube a Delta Fit.
+- **Imagen para Instagram:** se dibuja en el teléfono (`lib/tarjeta.ts`). El *sticker* es un PNG transparente que se copia y se pega en la historia: Instagram solo lo recibe directo desde apps instaladas de una tienda. La foto no se sube a Delta Fit.
 
 La regla de máximos y la fórmula están dos veces, en la base y en `lib/entrenar.ts` (para felicitar al instante y sin señal). Si cambias una, cambia la otra.
 
