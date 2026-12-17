@@ -108,6 +108,7 @@ export default function Footer() {
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <AccessLink className="hover:text-white">Acceso socios</AccessLink>
             <a href="/privacidad" className="hover:text-white">Políticas de privacidad</a>
+            <a href="/terminos" className="hover:text-white">Términos de uso</a>
             <span>© {new Date().getFullYear()} Delta Fit</span>
           </div>
         </div>

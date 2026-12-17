@@ -28,7 +28,7 @@ export default function Consentimiento({ children }: { children: ReactNode }) {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-10">
       <Logo />
       <h1 className="display mt-8 text-5xl">Antes de empezar</h1>
-      <p className="mt-4 text-white/75">Delta Fit necesita tu autorización para usar tus datos. Lee la <Link href="/privacidad/" className="text-lime underline underline-offset-4">política de privacidad</Link>.</p>
+      <p className="mt-4 text-white/75">Delta Fit necesita tu autorización para usar tus datos. Lee la <Link href="/privacidad/" className="text-lime underline underline-offset-4">política de privacidad</Link> y los <a href="/terminos" className="text-lime underline underline-offset-4">términos de uso</a>.</p>
       <div className="mt-6 space-y-2 border-y border-white/15 py-4">
         <Casilla checked={personales} onChange={(e) => setPersonales(e.target.checked)}>Autorizo el uso de mis datos para administrar mi membresía, mis rutinas y mi plan nutricional. <b>Necesario para usar la app.</b></Casilla>
         <Casilla checked={salud} onChange={(e) => setSalud(e.target.checked)}>Autorizo guardar mis medidas, objetivos y fotos de progreso, y que la administración del gimnasio las vea. <b>Opcional: puedes cambiarlo en Perfil.</b> Si tienes menos de 16 años, debe autorizarlo tu madre, padre o tutor.</Casilla>

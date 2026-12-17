@@ -23,7 +23,7 @@ export default function PaginaPerfil() {
       <Tarjeta><Titulo>Privacidad</Titulo>
         <Casilla checked={cambiar.isPending ? cambiar.variables : salud} disabled={!version} onChange={(e) => cambiar.mutate(e.target.checked)}>Guardar mis medidas, objetivos y fotos de progreso, y permitir que la administración del gimnasio las vea.</Casilla>
         <p className="text-sm text-white/60">Si la quitas, la administración deja de verlas de inmediato. Lo que ya registraste sigue siendo tuyo y puedes borrarlo.</p>
-        <p className="mt-3 text-sm"><Link href="/privacidad/" className="text-lime underline underline-offset-4">Política de privacidad</Link></p>
+        <p className="mt-3 text-sm"><Link href="/privacidad/" className="text-lime underline underline-offset-4">Política de privacidad</Link> · <a href="/terminos" className="text-lime underline underline-offset-4">Términos de uso</a></p>
       </Tarjeta>
       <div className="flex flex-wrap gap-3"><Enlace href="/activar/" estilo="borde">Cambiar contraseña</Enlace><Boton estilo="borde" icono="salir" onClick={salir}>Cerrar sesión</Boton></div>
     </div>
