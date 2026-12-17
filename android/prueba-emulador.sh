@@ -14,6 +14,7 @@ echo "== Sacar foto"; tocar "Sacar foto"; sleep 5; arriba; adb shell input keyev
 echo "== Galería"; adb shell am force-stop cl.deltafit.app; historia; pantalla >/dev/null; tocar "Elegir de la galería"; sleep 5; arriba; adb shell input keyevent BACK
 echo "== Sin Instagram: menú para compartir"; adb shell am force-stop cl.deltafit.app; historia; pantalla >/dev/null; tocar "Seguir sin foto"; sleep 4; arriba; adb shell input keyevent BACK
 # Chrome sin pantallas de bienvenida
+adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell 'echo "chrome --disable-fre --no-first-run --no-default-browser-check" > /data/local/tmp/chrome-command-line'
 echo "== Sticker de tamaño real, desde una página en Chrome"
