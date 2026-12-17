@@ -78,3 +78,6 @@ Al crear un socio, `admin-socios` pide la invitación y Supabase la envía por B
 
 ## Hacia App Store y Google Play
 El resultado de `npm run build -w app-socios` se puede empaquetar con Capacitor. Habrá que sumar push nativo (FCM/APNs) en `enviar-push`; la base y las pantallas no cambian.
+
+## App de Android (`android/`)
+Trusted Web Activity: abre la misma web en Chrome a pantalla completa, así que los cambios publicados llegan sin reinstalar. `InicioActivity` agrega `?origen=android` y la web muestra "Compartir en historias". El sticker viaja en un enlace `intent://` a `HistoriaActivity`, que lo entrega a Instagram junto con la foto. GitHub compila el APK (`.github/workflows/android.yml`). Pendiente: `FACEBOOK_APP_ID`, llave de firma, `assetlinks.json` y Google Play.
