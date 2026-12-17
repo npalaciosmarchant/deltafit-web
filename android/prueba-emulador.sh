@@ -13,6 +13,14 @@ for t in "Tu historia" "Sacar foto" "Elegir de la galería" "Seguir sin foto"; d
 echo "== Sacar foto"; tocar "Sacar foto"; sleep 5; arriba; adb shell input keyevent BACK; sleep 2; arriba
 echo "== Galería"; adb shell am force-stop cl.deltafit.app; historia; pantalla >/dev/null; tocar "Elegir de la galería"; sleep 5; arriba; adb shell input keyevent BACK
 echo "== Sin Instagram: menú para compartir"; adb shell am force-stop cl.deltafit.app; historia; pantalla >/dev/null; tocar "Seguir sin foto"; sleep 4; arriba; adb shell input keyevent BACK
-echo "== Abrir la app"; adb logcat -c; adb shell monkey -p cl.deltafit.app -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 15; arriba; pantalla 5
-adb logcat -d | grep -E "android.intent.action.VIEW.*deltafit" | head -3 || true
+# Chrome sin pantallas de bienvenida
+adb shell am set-debug-app --persistent com.android.chrome
+adb shell 'echo "chrome --disable-fre --no-first-run --no-default-browser-check" > /data/local/tmp/chrome-command-line'
+echo "== Sticker de tamaño real, desde una página en Chrome"
+W=$(mktemp -d); { echo '<meta name=viewport content="width=device-width"><button style="width:100%;height:60vh;font-size:40px" onclick="location.href=this.dataset.e" data-e="'; cat app/src/test/resources/enlace.txt; echo '">COMPARTIR</button>'; } | tr -d '\n' > "$W/index.html"
+python3 -m http.server 8099 -d "$W" >/dev/null 2>&1 & SERVIDOR=$!
+adb shell am force-stop cl.deltafit.app; adb shell am start -a android.intent.action.VIEW -d http://10.0.2.2:8099/ com.android.chrome >/dev/null
+pantalla 15; adb shell input tap 540 1000; V=$(pantalla 6); echo "$V"; arriba; kill $SERVIDOR
+grep -q "Sacar foto" <<<"$V"
+echo "== Abrir la app"; adb shell am force-stop cl.deltafit.app; adb shell am force-stop com.android.chrome; adb shell am start -n cl.deltafit.app/.InicioActivity >/dev/null; pantalla 25; arriba
 echo "== Caídas"; ! adb logcat -d -b crash | grep -A12 "cl.deltafit.app"
