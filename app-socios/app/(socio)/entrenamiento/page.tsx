@@ -6,7 +6,7 @@ import { DeltaSolido } from "@/components/marca";
 import FichaEjercicio from "@/components/socio/FichaEjercicio";
 import TarjetaVisita from "@/components/socio/TarjetaVisita";
 import { useYo } from "@/components/Sesion";
-import { Barra, Boton, Datos, Etiqueta, Titulo, Vacio } from "@/components/ui";
+import { Barra, Boton, Datos, Enlace, Etiqueta, Titulo, Vacio } from "@/components/ui";
 import { useCumplimiento, useMediciones, useRegistros, useRutinas } from "@/lib/consultas";
 import { claveEjercicio } from "@/lib/entrenar";
 import { DIAS, diaSemana, fecha, fechaLarga, hoy, lunesDe, NIVELES, porcentaje, sumarDias } from "@/lib/formato";
@@ -66,6 +66,7 @@ export default function Entrenamiento() {
   return (
     <Datos de={rutinas}>{(l) => {
       const r = l.find((x) => x.estado === "publicado"), antes = l.filter((x) => x.estado === "archivado");
+      const ultimo = registros.data?.reduce((u, x) => (x.fecha > u ? x.fecha : u), "");
       return (
         <>
           <div className="mb-6"><TarjetaVisita socioId={yo.id} /></div>
@@ -78,7 +79,8 @@ export default function Entrenamiento() {
               {r.pdf_path && <Documento path={r.pdf_path} nombre={r.nombre} />}
               {r.origen === "formulario" && <Datos de={registros}>{(reg) => <Semana r={r} registros={reg} />}</Datos>}
               {r.observaciones && <div className="mt-6 border-l-2 border-lime pl-4"><h2 className="font-semibold">Observaciones de tu entrenador</h2><p className="mt-1 whitespace-pre-line text-sm text-white/75">{r.observaciones}</p></div>}
-              {r.origen === "formulario" && <Boton estilo="borde" icono="descargar" className="mt-6 w-full" onClick={() => imprimirRutina(r)}>Descargar rutina</Boton>}
+              {ultimo && <Enlace href={`/resultado/?fecha=${ultimo}`} icono="enviar" className="mt-6 min-h-16 w-full !text-xl">Ver y compartir</Enlace>}
+              {r.origen === "formulario" && <Boton estilo="borde" icono="descargar" className={`w-full ${ultimo ? "mt-3" : "mt-6"}`} onClick={() => imprimirRutina(r)}>Descargar rutina</Boton>}
             </>
           ) : <><Titulo nivel={1}>Entrenamiento</Titulo><Vacio titulo="Aún no tienes una rutina">Cuando tu entrenador publique una, te llegará un aviso.</Vacio></>}
           {!!registros.data?.length && <section className="mt-10"><Titulo>Entrenamientos anteriores</Titulo><HistorialRegistros propio registros={registros.data} /></section>}
