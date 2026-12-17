@@ -25,6 +25,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.3"
+          cache-read-only: false
       - name: Pruebas
         run: gradle testDebugUnitTest lintDebug --no-daemon --stacktrace
         env:
