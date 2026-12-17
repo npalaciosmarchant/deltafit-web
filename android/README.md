@@ -9,6 +9,10 @@ GitHub lo hace solo (`.github/workflows/android.yml`) cuando cambia esta carpeta
 ## Secrets de GitHub
 - `FACEBOOK_APP_ID`: identificador de la app creada en developers.facebook.com. Instagram lo exige para abrir historias. Sin él, la app ofrece el menú normal para compartir.
 
-## Pendiente para Google Play
-- Llave de firma (fuera del repositorio) y su huella en `public/.well-known/assetlinks.json` de la página. Sin la huella, la app muestra la barra con la dirección.
-- Compilar el `.aab` firmado.
+## Versión firmada para Google Play (en Windows, igual que MiLift)
+1. `1-crear-clave.bat`, una sola vez: crea `clave-delta-fit` junto a esta carpeta. Respáldala fuera del PC; nunca va al repositorio.
+2. `facebook-app-id.txt`, en esta carpeta: solo el número del identificador de la app de Meta.
+3. `2-compilar.bat`: deja el `.aab` (Google Play) y el `.apk` (instalar directo) junto a esta carpeta. El número de versión sale de la fecha y hora.
+
+## Pendiente
+Huellas SHA-256 en `public/.well-known/assetlinks.json` de la página: la de `certificado.pem` y la de Google (Play Console → Firma de apps). Sin ellas, la app muestra la barra con la dirección.
