@@ -5,10 +5,20 @@ if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk
 $meta = Join-Path $PSScriptRoot "facebook-app-id.txt"
 if (Test-Path $meta) { $env:FACEBOOK_APP_ID = (Get-Content $meta -Raw).Trim() }
 if ($env:FACEBOOK_APP_ID -notmatch '^\d+$') { $env:FACEBOOK_APP_ID = ""; Write-Host "Aviso: falta facebook-app-id.txt. Las historias de Instagram no se abriran directo." -ForegroundColor Yellow }
-if (-not $env:FIRMA_CLAVE) {
+function Probar-Clave {
+  if (-not $env:FIRMA_CLAVE) { return $false }
+  & $keytool -list -keystore $clave -alias deltafit -storepass:env FIRMA_CLAVE | Out-Null
+  return $LASTEXITCODE -eq 0
+}
+$intentos = 0
+while (-not (Probar-Clave)) {
+  if ($intentos -gt 0) { Write-Host "Esa contrasena no es la de la clave. Intenta de nuevo." -ForegroundColor Red }
+  if ($intentos -ge 5) { exit 1 }
+  $intentos++
   $s = Read-Host "Contrasena de la clave" -AsSecureString
   $env:FIRMA_CLAVE = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s))
 }
+Write-Host "Contrasena correcta. Compilando..." -ForegroundColor Green
 $env:FIRMA_ARCHIVO = $clave
 $env:NUMERO_VERSION = Get-Date -Format "yyMMddHH"
 Push-Location $PSScriptRoot

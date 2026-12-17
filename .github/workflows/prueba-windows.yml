@@ -1,0 +1,19 @@
+name: Prueba Windows
+on: { push: { branches: [android] } }
+jobs:
+  w:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - shell: cmd
+        run: |
+          mkdir "C:\Con Espacio"
+          xcopy /e /i /q android "C:\Con Espacio\delta-fit-android"
+          cd /d "C:\Con Espacio\delta-fit-android"
+          set FIRMA_CLAVE=solo-prueba-123
+          call 1-crear-clave.bat < nul
+          set FIRMA_CLAVE=
+          powershell -NoProfile -ExecutionPolicy Bypass -Command "$global:n=0; function Read-Host { $global:n++; $t = @('mala-clave','','solo-prueba-123')[$global:n-1]; $x = New-Object Security.SecureString; $t.ToCharArray() | ForEach-Object { $x.AppendChar($_) }; $x }; . .\compilar.ps1"
+          dir "C:\Con Espacio"
