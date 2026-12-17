@@ -7,7 +7,7 @@ export const MEDIDAS: Record<Exclude<Formato, "sticker">, [number, number]> = { 
 export type Ajuste = { zoom: number; x: number; y: number }; // x, y: de -1 a 1
 export type Opciones = { titulo: string; fecha: string; volumen: boolean; marca: boolean };
 
-const GRIS = "#9b9b9b";
+const GRIS = "#9b9b9b", GRIS_CLARO = "#bdbdbd"; // el claro, para el sticker: va sobre fotos
 const ANTON = (n: number) => `${n}px Anton`, COND = (n: number) => `700 ${n}px 'Barlow Condensed'`;
 const letras = () => Promise.all([document.fonts.load("100px Anton"), document.fonts.load("700 40px 'Barlow Condensed'")]);
 
@@ -31,14 +31,14 @@ export async function dibujarSticker(lienzo: HTMLCanvasElement, r: ResumenDia, o
   // Sombra suave: se lee sobre fotos claras y oscuras.
   c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 18; c.shadowOffsetY = 3;
   const texto = (t: string, y: number, fuente: (n: number) => string, n: number, color = "#fff") => { c.font = fuente(n); while (c.measureText(t).width > W - 60 && n > 30) c.font = fuente(--n); c.fillStyle = color; c.fillText(t, W / 2, y); };
-  texto(o.titulo.toUpperCase(), 104, ANTON, 88, "#d4ff00");
+  texto(o.titulo.toUpperCase(), 104, ANTON, 88, GRIS_CLARO);
   let y = 130;
   const dato = (t: string, v: string, n = 124) => { texto(t, y + 56, COND, 44); texto(v, y + 182, ANTON, n); y += 206; };
   for (const [t, v] of datos) dato(t, v);
   if (max) dato(`Nuevo máximo · ${max.ejercicio_nombre}`, max.kg > 0 ? `${numero(max.kg, 2)} kg × ${max.reps}` : `${max.reps} repeticiones`, 92);
-  contorno(c, (W - 320) / 2, y + 36, 320, 9, "#bdbdbd"); // más claro y grueso que en la tarjeta: va sobre fotos
+  contorno(c, (W - 320) / 2, y + 36, 320, 9, GRIS_CLARO);
   c.font = ANTON(66); const a = c.measureText("DELTA").width, b = c.measureText("FIT").width, x = (W - a - b) / 2;
-  c.textAlign = "left"; c.fillStyle = "#fff"; c.fillText("DELTA", x, y + 396); c.fillStyle = "#d4ff00"; c.fillText("FIT", x + a, y + 396);
+  c.textAlign = "left"; c.fillStyle = "#fff"; c.fillText("DELTA", x, y + 396); c.fillStyle = GRIS_CLARO; c.fillText("FIT", x + a, y + 396);
 }
 
 let logo: Promise<HTMLImageElement> | null = null;
