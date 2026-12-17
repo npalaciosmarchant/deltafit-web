@@ -2,7 +2,7 @@
 # Prueba en un Android de verdad (emulador de GitHub): la app abre la web y la pantalla de historias responde.
 set -e
 APK=$1; STICKER=$(cat app/src/test/resources/sticker-chico.txt)
-pantalla() { sleep "${1:-4}"; adb shell uiautomator dump /sdcard/v.xml >/dev/null; adb shell cat /sdcard/v.xml | tr '>' '\n' | grep -oE 'text="[^"]+".*bounds="[^"]+"' | sed -E 's/text="([^"]*)".*package="([^"]*)".*bounds="([^"]*)".*/  \2 | \1 | \3/' || true; }
+pantalla() { sleep "${1:-4}"; adb shell rm -f /sdcard/v.xml; for _ in 1 2 3; do adb shell uiautomator dump /sdcard/v.xml >/dev/null 2>&1 && break; sleep 5; done; adb shell cat /sdcard/v.xml | tr '>' '\n' | grep -oE 'text="[^"]+".*bounds="[^"]+"' | sed -E 's/text="([^"]*)".*package="([^"]*)".*bounds="([^"]*)".*/  \2 | \1 | \3/' || true; }
 arriba() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"; }
 historia() { adb shell "am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d deltafit://sticker --es img $STICKER cl.deltafit.app" >/dev/null; }
 tocar() { # toca el centro del botón con ese texto
