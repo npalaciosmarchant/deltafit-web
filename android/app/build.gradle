@@ -8,7 +8,7 @@ android {
     compileSdk 36
     defaultConfig {
         applicationId "cl.deltafit.app" // no se puede cambiar una vez publicada
-        minSdk 28
+        minSdk 24 // Android 7.0
         targetSdk 36
         versionCode((env("NUMERO_VERSION") ?: "1") as int)
         versionName "1.0"

@@ -7,7 +7,10 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -108,6 +111,33 @@ public class HistoriaTest {
         Bitmap fondo = BitmapFactory.decodeFile(archivo("fondo.jpg").getPath());
         assertEquals(1440, fondo.getWidth());
         assertEquals(1920, fondo.getHeight());
+    }
+
+    @Test
+    public void fotoAcostadaQuedaDerecha() throws Exception {
+        HistoriaActivity a = abrir().get();
+        File f = archivo("camara.jpg");
+        Bitmap b = Bitmap.createBitmap(4000, 3000, Bitmap.Config.ARGB_8888);
+        b.eraseColor(Color.BLUE);
+        new Canvas(b).drawRect(0, 0, 2000, 3000, rojo());
+        try (FileOutputStream s = new FileOutputStream(f)) {
+            b.compress(Bitmap.CompressFormat.JPEG, 90, s);
+        }
+        ExifInterface e = new ExifInterface(f.getPath());
+        e.setAttribute(ExifInterface.TAG_ORIENTATION, "6"); // girar 90° a la derecha
+        e.saveAttributes();
+        a.onActivityResult(HistoriaActivity.FOTO, Activity.RESULT_OK, null);
+        Bitmap fondo = BitmapFactory.decodeFile(archivo("fondo.jpg").getPath());
+        assertEquals(1440, fondo.getWidth());
+        assertEquals(1920, fondo.getHeight());
+        assertTrue(Color.red(fondo.getPixel(700, 100)) > 200); // la izquierda queda arriba
+        assertTrue(Color.blue(fondo.getPixel(700, 1800)) > 200);
+    }
+
+    private static Paint rojo() {
+        Paint p = new Paint();
+        p.setColor(Color.RED);
+        return p;
     }
 
     @Test

@@ -6,7 +6,8 @@ import android.content.ClipData;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.ImageDecoder;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -19,6 +20,7 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * Recibe el sticker de la app web y lo entrega directo a las historias de Instagram, sobre una foto.
@@ -112,16 +114,50 @@ public class HistoriaActivity extends Activity {
     /** Copia la foto derecha (según su orientación) y en un tamaño que Instagram acepta bien. */
     private boolean prepararFondo(Uri foto) {
         try {
-            Bitmap b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), foto), (d, info, fuente) -> {
-                int w = info.getSize().getWidth(), h = info.getSize().getHeight();
-                float escala = Math.min(1f, (float) LADO_MAXIMO / Math.max(w, h));
-                d.setTargetSize(Math.max(1, Math.round(w * escala)), Math.max(1, Math.round(h * escala)));
-                d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
-            });
-            return guardar(b, "fondo.jpg", Bitmap.CompressFormat.JPEG);
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            leer(foto, o);
+            if (o.outWidth <= 0 || o.outHeight <= 0) return false;
+            int lado = Math.max(o.outWidth, o.outHeight);
+            o.inJustDecodeBounds = false;
+            o.inSampleSize = Math.max(1, Integer.highestOneBit(lado / LADO_MAXIMO)); // no carga la foto completa en memoria
+            Bitmap b = leer(foto, o);
+            if (b == null) return false;
+            float escala = Math.min(1f, (float) LADO_MAXIMO / Math.max(b.getWidth(), b.getHeight()));
+            Matrix m = orientacion(foto);
+            m.postScale(escala, escala);
+            return guardar(Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true), "fondo.jpg", Bitmap.CompressFormat.JPEG);
         } catch (IOException | SecurityException e) {
             return false;
         }
+    }
+
+    private Bitmap leer(Uri foto, BitmapFactory.Options o) throws IOException {
+        try (InputStream e = getContentResolver().openInputStream(foto)) {
+            return BitmapFactory.decodeStream(e, null, o);
+        }
+    }
+
+    /** Las cámaras guardan la foto acostada y anotan el giro aparte. */
+    private Matrix orientacion(Uri foto) {
+        int giro = ExifInterface.ORIENTATION_NORMAL;
+        try (InputStream e = getContentResolver().openInputStream(foto)) {
+            if (e != null) giro = new ExifInterface(e).getAttributeInt(ExifInterface.TAG_ORIENTATION, giro);
+        } catch (IOException e) {
+            // sin ese dato se usa tal cual
+        }
+        Matrix m = new Matrix();
+        switch (giro) {
+            case ExifInterface.ORIENTATION_FLIP_HORIZONTAL: m.setScale(-1, 1); break;
+            case ExifInterface.ORIENTATION_ROTATE_180: m.setRotate(180); break;
+            case ExifInterface.ORIENTATION_FLIP_VERTICAL: m.setScale(1, -1); break;
+            case ExifInterface.ORIENTATION_TRANSPOSE: m.setRotate(90); m.postScale(-1, 1); break;
+            case ExifInterface.ORIENTATION_ROTATE_90: m.setRotate(90); break;
+            case ExifInterface.ORIENTATION_TRANSVERSE: m.setRotate(-90); m.postScale(-1, 1); break;
+            case ExifInterface.ORIENTATION_ROTATE_270: m.setRotate(-90); break;
+            default: break;
+        }
+        return m;
     }
 
     private void compartir(Uri fondo) {

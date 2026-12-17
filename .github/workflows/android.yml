@@ -60,6 +60,18 @@ jobs:
           profile: pixel_6
           working-directory: android
           script: bash prueba-emulador.sh app/build/outputs/apk/debug/app-debug.apk
+      - name: Prueba en Android 7 (la versión más antigua que admite)
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SOLO_NATIVO: "1"
+        with:
+          api-level: 24
+          target: google_apis
+          arch: x86_64
+          profile: pixel
+          working-directory: android
+          script: bash prueba-emulador.sh app/build/outputs/apk/debug/app-debug.apk
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

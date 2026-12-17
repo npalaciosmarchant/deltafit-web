@@ -3,7 +3,7 @@
 set -e
 APK=$1; STICKER=$(cat app/src/test/resources/sticker-chico.txt)
 pantalla() { sleep "${1:-4}"; adb shell rm -f /sdcard/v.xml; for _ in 1 2 3; do adb shell uiautomator dump /sdcard/v.xml >/dev/null 2>&1 && break; sleep 5; done; adb shell cat /sdcard/v.xml | tr '>' '\n' | grep -oE 'text="[^"]+".*bounds="[^"]+"' | sed -E 's/text="([^"]*)".*package="([^"]*)".*bounds="([^"]*)".*/  \2 | \1 | \3/' || true; }
-arriba() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"; }
+arriba() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity|mFocusedActivity"; }
 historia() { adb shell "am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d deltafit://sticker --es img $STICKER cl.deltafit.app" >/dev/null; }
 insistir() { # abre algo hasta que aparece un texto: el emulador de GitHub es lento
   local busca=$1 v; shift; for _ in 1 2 3 4; do adb shell "$*" >/dev/null; v=$(pantalla 20); echo "$v"; grep -qi "$busca" <<<"$v" && return; done; return 1; }
@@ -16,6 +16,7 @@ for t in "Tu historia" "Sacar foto" "Elegir de la galería" "Seguir sin foto"; d
 echo "== Sacar foto"; tocar "Sacar foto"; sleep 5; arriba; adb shell input keyevent BACK; sleep 2; arriba
 echo "== Galería"; adb shell am force-stop cl.deltafit.app; historia; pantalla >/dev/null; tocar "Elegir de la galería"; sleep 5; arriba; adb shell input keyevent BACK
 echo "== Sin Instagram: menú para compartir"; adb shell am force-stop cl.deltafit.app; historia; pantalla >/dev/null; tocar "Seguir sin foto"; sleep 4; arriba; adb shell input keyevent BACK
+[ -n "$SOLO_NATIVO" ] && { echo "== Caídas"; ! adb logcat -d -b crash | grep -A12 "cl.deltafit.app"; exit; }
 # Chrome sin pantallas de bienvenida
 adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS
 adb shell am set-debug-app --persistent com.android.chrome
