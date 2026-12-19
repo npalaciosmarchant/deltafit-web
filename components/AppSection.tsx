@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Photo from "./Photo";
+import { DeltaSolid } from "./Delta";
 import { AccessLink } from "./AccessPanel";
 import Reveal, { MaskLines } from "./Reveal";
 import { app, clp, plans, programs } from "@/content/site";
@@ -140,7 +141,7 @@ export default function AppSection() {
       <div className="relative mx-auto max-w-[1440px] px-5 text-center text-carbon md:px-10">
         <Reveal>
           <p className="eyebrow mb-6 inline-flex items-center gap-3">
-            <span className="grid h-6 w-6 place-items-center bg-carbon text-[10px] tracking-normal text-lime">Δ</span> App Delta Fit
+            <span className="grid h-6 w-6 place-items-center bg-carbon text-lime"><DeltaSolid className="h-3 w-3.5" /></span> App Delta Fit
           </p>
         </Reveal>
         <h2 className="display text-[clamp(3rem,8vw,8rem)]">

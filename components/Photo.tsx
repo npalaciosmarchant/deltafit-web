@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { DeltaSolid } from "./Delta";
 
-/** Imagen con respaldo: si la foto no carga, se muestra un bloque con el símbolo Δ. */
+/** Imagen con respaldo: si la foto no carga, se muestra un bloque con el logo Delta Fit. */
 export default function Photo({ src, alt, sizes = "100vw", priority, className = "" }: {
   src: string;
   alt: string;
@@ -14,7 +15,7 @@ export default function Photo({ src, alt, sizes = "100vw", priority, className =
   if (failed) {
     return (
       <div role="img" aria-label={alt} className="absolute inset-0 grid place-items-center bg-graphite">
-        <span className="display text-7xl text-white/10">Δ</span>
+        <DeltaSolid className="w-24 text-white/10" />
       </div>
     );
   }

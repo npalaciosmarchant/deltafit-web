@@ -1,16 +1,20 @@
-/** Triángulo invertido (Δ de la marca). */
+/** Trazado del logo Delta Fit (dos piezas). */
+export const LOGO_PATH = "M326.0 5.2L233.0 5.5L215.2 37.5L270.0 38.8L239.2 92.2L236.5 94.8L181.8 94.8L173.8 107.0L163.5 127.2L217.2 127.2L218.0 129.0L147.5 250.8L165.5 283.0ZM5.8 5.2L109.0 185.0L184.8 54.5L148.0 54.2L108.8 119.8L62.0 38.2L194.8 37.5L213.2 6.2Z";
+
+/** Logo Delta Fit en contorno (reemplaza al antiguo triángulo). */
 export function DeltaOutline({ className = "", stroke = 2 }: { className?: string; stroke?: number }) {
   return (
-    <svg viewBox="0 0 100 88" className={className} aria-hidden fill="none">
-      <path d="M2 2 H98 L50 86 Z" stroke="currentColor" strokeWidth={stroke} vectorEffect="non-scaling-stroke" />
+    <svg viewBox="2 2 328 285" className={className} aria-hidden fill="none">
+      <path d={LOGO_PATH} stroke="currentColor" strokeWidth={stroke} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
 
+/** Logo Delta Fit relleno (reemplaza al antiguo triángulo sólido). */
 export function DeltaSolid({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 88" className={className} aria-hidden>
-      <path d="M0 0 H100 L50 88 Z" fill="currentColor" />
+    <svg viewBox="5 5 321.5 278.5" className={className} aria-hidden>
+      <path d={LOGO_PATH} fill="currentColor" />
     </svg>
   );
 }
@@ -45,7 +49,7 @@ export function Arrow({ className = "" }: { className?: string }) {
 export function LogoOutline({ className = "", stroke = 1.5 }: { className?: string; stroke?: number }) {
   return (
     <svg viewBox="0 0 332 288" className={className} aria-hidden fill="none">
-      <path d="M326.0 5.2L233.0 5.5L215.2 37.5L270.0 38.8L239.2 92.2L236.5 94.8L181.8 94.8L173.8 107.0L163.5 127.2L217.2 127.2L218.0 129.0L147.5 250.8L165.5 283.0ZM5.8 5.2L109.0 185.0L184.8 54.5L148.0 54.2L108.8 119.8L62.0 38.2L194.8 37.5L213.2 6.2Z" stroke="currentColor" strokeWidth={stroke} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <path d={LOGO_PATH} stroke="currentColor" strokeWidth={stroke} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

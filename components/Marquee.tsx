@@ -1,3 +1,4 @@
+import { DeltaSolid } from "./Delta";
 const words = ["Fuerza", "Disciplina", "Constancia", "Evolución", "Delta Fit"];
 
 export default function Marquee({ variant = "lime", reverse = false, className = "" }: {
@@ -10,9 +11,7 @@ export default function Marquee({ variant = "lime", reverse = false, className =
       {[...words, ...words].map((w, i) => (
         <span key={i} className="flex items-center">
           <span className={`display px-6 text-4xl md:px-10 md:text-6xl ${w === "Delta Fit" && variant === "dark" ? "text-lime" : ""}`}>{w}</span>
-          <svg viewBox="0 0 100 88" className="h-5 w-5 md:h-7 md:w-7" aria-hidden>
-            <path d="M0 0H100L50 88Z" fill="currentColor" />
-          </svg>
+          <DeltaSolid className="h-5 w-5 md:h-7 md:w-7" />
         </span>
       ))}
     </div>

@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import HeroVideo from "./HeroVideo";
 import { MaskLines } from "./Reveal";
-import { DeltaOutline, LogoOutline, Arrow } from "./Delta";
+import { DeltaOutline, DeltaSolid, LogoOutline, Arrow } from "./Delta";
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -49,7 +49,7 @@ export default function Hero() {
         <p className="vertical-text eyebrow text-white/40">Fuerza · Disciplina · Evolución</p>
       </div>
       <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 md:right-10 xl:block">
-        <p className="vertical-text eyebrow text-lime">Est. Δ Delta Fit</p>
+        <p className="vertical-text eyebrow flex items-center gap-2 text-lime">Est. <DeltaSolid className="h-3 w-3.5 rotate-180" /> Delta Fit</p>
       </div>
 
       <motion.div style={{ y: textY }} className="relative z-10 mx-auto w-full max-w-[1440px] px-5 md:px-10 xl:px-20">

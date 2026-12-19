@@ -32,9 +32,7 @@ function Features({ items, dark }: { items: string[]; dark?: boolean }) {
     <ul className={`mt-8 flex-1 space-y-4 border-t pt-8 ${dark ? "border-white/15" : "border-carbon/10"}`}>
       {items.map((f) => (
         <li key={f} className="flex items-center gap-3">
-          <svg viewBox="0 0 100 88" className={`h-3 w-3 shrink-0 ${dark ? "text-lime" : "text-carbon"}`} aria-hidden>
-            <path d="M0 0H100L50 88Z" fill="currentColor" />
-          </svg>
+          <DeltaSolid className={`h-3 w-3 shrink-0 ${dark ? "text-lime" : "text-carbon"}`} />
           {f}
         </li>
       ))}

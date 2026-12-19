@@ -75,7 +75,8 @@ export const programs = [
   {
     title: "Cardio",
     text: "Mejora tu capacidad cardiovascular y tu energía diaria.",
-    image: "/fotos/cardio.jpg",
+    image: "/videos/cardio-poster.jpg",
+    video: "/videos/cardio-vertical.mp4",
   },
   {
     title: "Entrenamiento de fuerza",
