@@ -1,0 +1,40 @@
+# Proyecto de Xcode: se genera con `xcodegen generate` (GitHub lo hace solo).
+name: DeltaFit
+options:
+  deploymentTarget: { iOS: "15.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "" # se completa al tener la cuenta de Apple Developer
+targets:
+  DeltaFit:
+    type: application
+    platform: iOS
+    sources: [DeltaFit]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cl.deltafit.app
+        INFOPLIST_FILE: DeltaFit/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        FACEBOOK_APP_ID: "2081066779179421"
+        DOMINIO_PRUEBA: www.deltafit.cl
+      configs:
+        Debug:
+          DOMINIO_PRUEBA: localhost
+  DeltaFitUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [DeltaFitUITests]
+    dependencies: [{ target: DeltaFit }]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: cl.deltafit.app.pruebas
+        TEST_TARGET_NAME: DeltaFit
+schemes:
+  DeltaFit:
+    build: { targets: { DeltaFit: all } }
+    test: { targets: [DeltaFitUITests] }

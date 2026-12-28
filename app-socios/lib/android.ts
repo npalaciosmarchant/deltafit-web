@@ -16,6 +16,20 @@ const base64 = (b: Blob) => new Promise<string>((bien, mal) => {
   l.readAsDataURL(b);
 });
 
+/** La app de iPhone (ios/) expone window.webkit.messageHandlers.historia: recibe el sticker sin límite de tamaño. */
+type Puente = { postMessage(m: unknown): void };
+const puenteIOS = (): Puente | undefined => (typeof window === "undefined" ? undefined : (window as unknown as { webkit?: { messageHandlers?: { historia?: Puente } } }).webkit?.messageHandlers?.historia);
+export const enIOS = () => !!puenteIOS();
+export async function historiaIOS(archivo: Blob) {
+  const img = await new Promise<string>((bien, mal) => {
+    const l = new FileReader();
+    l.onload = () => bien(String(l.result).split(",")[1]);
+    l.onerror = () => mal(l.error);
+    l.readAsDataURL(archivo);
+  });
+  puenteIOS()?.postMessage({ img });
+}
+
 /** Enlace que entrega el sticker a la pantalla nativa de historias (android/…/HistoriaActivity.java). */
 export async function enlaceHistoria(lienzo: HTMLCanvasElement): Promise<string | null> {
   for (const ancho of [900, 720, 600, 480]) {

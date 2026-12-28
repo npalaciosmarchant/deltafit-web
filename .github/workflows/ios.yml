@@ -1,0 +1,41 @@
+# Compila y prueba la app de iPhone en un Mac de GitHub. Las capturas quedan en "Artifacts".
+name: App iPhone
+
+on:
+  push:
+    branches: [main, ios]
+    paths: [ios/**, .github/workflows/ios.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Página de prueba
+        run: |
+          mkdir -p /tmp/web && python3 prueba/pagina.py prueba/sticker.png > /tmp/web/index.html
+          python3 -m http.server 8099 -d /tmp/web > /dev/null 2>&1 &
+      - name: Pruebas en iPhone simulado
+        run: |
+          ID=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[5-7] " | grep -oE "[0-9A-F-]{36}")
+          echo "Simulador: $ID"
+          xcodebuild test -project DeltaFit.xcodeproj -scheme DeltaFit -destination "id=$ID" -resultBundlePath Resultados.xcresult \
+            TEST_RUNNER_PRUEBA_URL=http://localhost:8099/ | xcbeautify || exit ${PIPESTATUS[0]}
+      - name: Capturas
+        if: always()
+        run: xcrun xcresulttool export attachments --path Resultados.xcresult --output-path capturas || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-iphone
+          path: ios/capturas
+      - name: Compila para iPhone real (sin firmar hasta tener la cuenta de Apple)
+        run: xcodebuild build -project DeltaFit.xcodeproj -scheme DeltaFit -configuration Release -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO | xcbeautify || exit ${PIPESTATUS[0]}

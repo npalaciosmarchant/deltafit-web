@@ -5,12 +5,16 @@ const x = (t: unknown) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&am
 
 /** Descarga de planes creados en la plataforma: abre la impresión del teléfono, que permite guardar como PDF. */
 function imprimir(titulo: string, cuerpo: string) {
-  const marco = document.createElement("iframe");
-  marco.style.cssText = "position:fixed;width:0;height:0;border:0";
-  marco.srcdoc = `<!doctype html><html lang="es"><meta charset="utf-8"><title>${x(titulo)}</title><style>
+  const html = `<!doctype html><html lang="es"><meta charset="utf-8"><title>${x(titulo)}</title><style>
     body{font:14px/1.5 system-ui,sans-serif;color:#111;margin:32px}header{display:flex;justify-content:space-between;border-bottom:6px solid #d4ff00;padding-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     h1{font-size:26px;margin:18px 0 4px}h2{font-size:17px;margin:20px 0 6px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #ccc;vertical-align:top}section{break-inside:avoid}p{margin:4px 0;white-space:pre-line}</style>
     <header><b>DELTA FIT</b><span>${x(titulo)}</span></header>${cuerpo}</html>`;
+  // La app de iPhone no imprime desde la web: lo hace ella (ios/…/WebViewController.swift).
+  const ios = (window as unknown as { webkit?: { messageHandlers?: { imprimir?: { postMessage(m: unknown): void } } } }).webkit?.messageHandlers?.imprimir;
+  if (ios) return ios.postMessage({ titulo, html });
+  const marco = document.createElement("iframe");
+  marco.style.cssText = "position:fixed;width:0;height:0;border:0";
+  marco.srcdoc = html;
   marco.onload = () => { marco.contentWindow!.onafterprint = () => marco.remove(); marco.contentWindow!.print(); };
   document.body.append(marco);
 }
