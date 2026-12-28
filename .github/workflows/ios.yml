@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   compilar:
@@ -32,6 +32,12 @@ jobs:
       - name: Capturas
         if: always()
         run: xcrun xcresulttool export attachments --path Resultados.xcresult --output-path capturas || true
+      - name: Guarda las capturas en la rama capturas-ios
+        if: always()
+        run: |
+          cd capturas && ls
+          git init -q -b capturas-ios && git add . && git -c user.name=ci -c user.email=ci@deltafit.cl commit -qm "Capturas $GITHUB_SHA"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capturas-ios
       - uses: actions/upload-artifact@v4
         if: always()
         with:
