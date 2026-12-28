@@ -1,0 +1,59 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "0893DD24-8BED-4655-8AD8-9147054DCE72.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "0-inicio_0_32B52028-F132-4EAE-A34C-BFDC5FF35123.png",
+        "timestamp" : 1798478798.396
+      }
+    ],
+    "testIdentifier" : "DeltaFitUITests/testAbreDeltaFit()",
+    "testIdentifierURL" : "test://com.apple.xcode/DeltaFit/DeltaFitUITests/DeltaFitUITests/testAbreDeltaFit"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "4B9289BA-BA58-431F-BA18-45FDCE5CE39A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "4-sin-instagram_0_6AFD0DC2-068D-43D1-898B-5EEC94F431A4.png",
+        "timestamp" : 1798478834.197
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "F8924CC3-2409-478A-95B3-5C8EDA5CE6EA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "3-galeria_0_02E5604D-6F2A-4533-AAA8-6ECEAECE994F.png",
+        "timestamp" : 1798478817.874
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "B156AFC4-96C2-48C5-88DA-EBC006431A86.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "2-historia_0_55BF70A5-2E59-40CA-8949-DD0AF5DB73C7.png",
+        "timestamp" : 1798478812.116
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "30C6870E-AA68-44A7-B12E-03E531DF4DD1",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "E74DC048-F1EA-4321-9C50-27A0205C6DAB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1-web_0_099DB4F5-87BA-4ECE-914C-297D873E97D4.png",
+        "timestamp" : 1798478809.267
+      }
+    ],
+    "testIdentifier" : "DeltaFitUITests/testStickerDeLaWebLlegaALaPantallaDeHistorias()",
+    "testIdentifierURL" : "test://com.apple.xcode/DeltaFit/DeltaFitUITests/DeltaFitUITests/testStickerDeLaWebLlegaALaPantallaDeHistorias"
+  }
+]
