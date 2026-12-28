@@ -1,7 +1,7 @@
 import { BASE, VAPID_PUBLICA } from "./conexion";
 import { Aviso, pedir, supabase } from "./supabase";
 
-export type EstadoPush = "activo" | "inactivo" | "bloqueado" | "instalar" | "no_disponible";
+export type EstadoPush = "activo" | "inactivo" | "bloqueado" | "instalar" | "no_disponible" | "app_ios";
 
 const esIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 export const instalada = () =>
@@ -20,6 +20,7 @@ async function suscripcion() {
 }
 
 export async function estadoPush(): Promise<EstadoPush> {
+  if ((window as { webkit?: { messageHandlers?: { historia?: unknown } } }).webkit?.messageHandlers?.historia) return "app_ios"; // app de iPhone: los avisos llegarán por Apple (APNs)
   if (necesitaInstalarIOS()) return "instalar"; // en iPhone, push solo funciona con la app instalada
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "no_disponible";
   if (Notification.permission === "denied") return "bloqueado";

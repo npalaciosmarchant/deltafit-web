@@ -44,6 +44,7 @@ export default function ActivarAvisos({ breve }: { breve?: boolean }) {
     inactivo: "Entérate cuando haya un plan nuevo, un cambio de horario o tu membresía esté por vencer.",
     bloqueado: "Las notificaciones están bloqueadas. Actívalas para Delta Fit en los ajustes del teléfono o del navegador.",
     instalar: "En iPhone, abre esta página en Safari, toca Compartir y elige “Agregar a inicio”. Luego abre Delta Fit desde ese ícono y activa las notificaciones.",
+    app_ios: "Pronto podrás recibir notificaciones en esta app. Mientras tanto, tus avisos llegan a la campana.",
     no_disponible: "Este navegador no admite notificaciones. Tus avisos siguen llegando a la campana de la app.",
   };
   return (
