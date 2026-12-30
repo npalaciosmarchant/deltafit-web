@@ -83,7 +83,7 @@ export default function Compartir({ r, fecha, tituloInicial }: { r: ResumenDia; 
         className={`mx-auto w-full max-w-[20rem] border border-white/15 ${conFoto ? "touch-none cursor-grab" : ""}`}
         onPointerDown={(e) => { if (conFoto) { e.currentTarget.setPointerCapture(e.pointerId); toque.current = { x: e.clientX, y: e.clientY, a: ajuste }; } }} onPointerMove={mover} onPointerUp={() => { toque.current = null; }} onPointerCancel={() => { toque.current = null; }} />
       <input ref={elegir} type="file" accept="image/*" className="hidden" aria-label="Elegir foto para compartir" onChange={(e) => { cargar(e.target.files?.[0]); e.target.value = ""; }} />
-      {conFoto && <label className="mx-auto block max-w-[20rem] text-sm text-white/65">Arrastra la foto para acomodarla. Acercar:<input type="range" min={1} max={3} step={0.02} value={ajuste.zoom} onChange={(e) => setAjuste({ ...ajuste, zoom: Number(e.target.value) })} className="mt-1 min-h-11 w-full accent-[#d4ff00]" /></label>}
+      {conFoto && <label className="mx-auto block max-w-[20rem] text-sm text-white/65">Arrastra la foto para acomodarla. Acercar:<input type="range" min={1} max={3} step={0.02} value={ajuste.zoom} onChange={(e) => setAjuste({ ...ajuste, zoom: Number(e.target.value) })} className="mt-1 min-h-11 w-full accent-[#bdbdbd]" /></label>}
       {directo ? <>
         <Boton className="w-full" icono="enviar" disabled={!archivo || (enAndroid() && enlace === undefined)} onClick={() => { if (enIOS()) historiaIOS(archivo!); else if (enlace) location.href = enlace; else aHistorias(); }}>Compartir en historias</Boton>
         <p className="text-sm text-white/75">Saca una foto o elige una, y tu sticker queda puesto en la historia de Instagram.</p>

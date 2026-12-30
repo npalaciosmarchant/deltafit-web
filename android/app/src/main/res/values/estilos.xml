@@ -2,7 +2,7 @@
 <resources>
     <color name="carbon">#111111</color>
     <color name="panel">#1A1A1A</color>
-    <color name="lima">#D4FF00</color>
+    <color name="lima">#BDBDBD</color>
     <style name="Base" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/carbon</item>
     </style>

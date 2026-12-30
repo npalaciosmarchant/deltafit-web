@@ -90,7 +90,7 @@ const SCREEN_BASE = 280; // ancho de diseño de la maqueta de pantalla
 
 // Degradado muestreado de los bordes de la imagen, para que se funda con la sección.
 const bandGradient =
-  "linear-gradient(180deg, rgb(233,253,175) 0%, rgb(230,250,138) 6%, rgb(227,247,102) 12%, rgb(225,246,65) 18%, rgb(218,241,31) 24%, rgb(182,206,25) 30%, rgb(147,172,20) 36%, rgb(111,135,16) 42%, rgb(80,99,12) 48%, rgb(54,68,8) 54%, rgb(34,42,5) 60%, rgb(17,23,2) 66%, rgb(8,9,1) 72%, rgb(1,1,1) 80%, rgb(0,0,0) 100%)";
+  "linear-gradient(180deg, rgb(238,238,238) 0%, rgb(231,231,231) 6%, rgb(224,224,224) 12%, rgb(219,219,219) 18%, rgb(210,210,210) 24%, rgb(178,178,178) 30%, rgb(147,147,147) 36%, rgb(114,114,114) 42%, rgb(83,83,83) 48%, rgb(56,56,56) 54%, rgb(35,35,35) 60%, rgb(18,18,18) 66%, rgb(7,7,7) 72%, rgb(1,1,1) 80%, rgb(0,0,0) 100%)";
 
 function ScaledScreen() {
   const ref = useRef<HTMLDivElement>(null);
@@ -137,7 +137,7 @@ export default function AppSection() {
   const [pending, setPending] = useState("");
   return (
     <section id="app" aria-label="App Delta Fit" className="relative overflow-hidden">
-      <div className="bg-[linear-gradient(180deg,#f6ffe0_0%,rgb(233,253,175)_100%)] pt-24 md:pt-32">
+      <div className="bg-[linear-gradient(180deg,#f7f7f7_0%,rgb(238,238,238)_100%)] pt-24 md:pt-32">
       <div className="relative mx-auto max-w-[1440px] px-5 text-center text-carbon md:px-10">
         <Reveal>
           <p className="eyebrow mb-6 inline-flex items-center gap-3">

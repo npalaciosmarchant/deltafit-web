@@ -73,7 +73,7 @@ export async function dibujarTarjeta(lienzo: HTMLCanvasElement, formato: Exclude
   const lh = 92, lw = (marca.width / marca.height) * lh;
   c.drawImage(marca, M, arriba, lw, lh);
   const w1 = texto("DELTA", M + lw + 26, arriba + 72, ANTON(62));
-  texto("FIT", M + lw + 26 + w1, arriba + 72, ANTON(62), "#d4ff00");
+  texto("FIT", M + lw + 26 + w1, arriba + 72, ANTON(62), "#bdbdbd");
   texto(o.fecha.toUpperCase(), W - M, arriba + 62, COND(36), "#fff", "right", "2px");
 
   // De abajo hacia arriba
@@ -85,7 +85,7 @@ export async function dibujarTarjeta(lienzo: HTMLCanvasElement, formato: Exclude
   const max = o.marca ? r.marcas[0] : undefined;
   if (max) {
     const t = `${max.ejercicio_nombre} · ${max.kg > 0 ? `${numero(max.kg, 2)} kg × ${max.reps}` : `${max.reps} repeticiones`}`.toUpperCase();
-    y -= 130; c.fillStyle = "#d4ff00"; c.fillRect(M, y, W - M * 2, 96);
+    y -= 130; c.fillStyle = "#bdbdbd"; c.fillRect(M, y, W - M * 2, 96);
     texto("NUEVO MÁXIMO", M + 28, y + 64, ANTON(40), "#111");
     c.font = ANTON(40); const x = M + 28 + c.measureText("NUEVO MÁXIMO").width + 30;
     let n = 42; c.font = COND(n); while (c.measureText(t).width > W - M - 24 - x && n > 22) c.font = COND(--n);
@@ -105,5 +105,5 @@ export async function dibujarTarjeta(lienzo: HTMLCanvasElement, formato: Exclude
   if (mayores.length) { y -= 24; columna(mayores, y, 118, 34, (W - M * 2) * 0.64); y -= 118 + 90; } else y -= 20;
 
   let n = 92; c.font = ANTON(n); const tt = o.titulo.toUpperCase(); while (c.measureText(tt).width > W - M * 2 && n > 44) c.font = ANTON(--n);
-  texto(tt, M, y, ANTON(n), "#d4ff00");
+  texto(tt, M, y, ANTON(n), "#bdbdbd");
 }

@@ -32,7 +32,7 @@ export default function Hero() {
       {/* Deltas decorativos */}
       <motion.div style={{ y: logoY }} className="pointer-events-none absolute right-[8%] top-[16%] hidden w-[22vw] max-w-[340px] text-lime md:block">
         <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1, duration: 1 }}>
-          <LogoOutline stroke={2} className="drop-shadow-[0_0_18px_rgba(212,255,0,0.35)]" />
+          <LogoOutline stroke={2} className="drop-shadow-[0_0_18px_rgba(189, 189, 189,0.35)]" />
         </motion.div>
       </motion.div>
       <motion.div

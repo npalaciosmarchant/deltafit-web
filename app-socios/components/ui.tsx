@@ -57,7 +57,7 @@ export const Selector = ({ etiqueta, ayuda, caja: c, opciones, ...p }: Comun & {
 );
 export const Casilla = ({ children, className = "", ...p }: ComponentProps<"input">) => (
   <label className={`flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm leading-relaxed ${className}`}>
-    <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#d4ff00]" {...p} />
+    <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#bdbdbd]" {...p} />
     <span>{children}</span>
   </label>
 );
