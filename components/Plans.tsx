@@ -58,7 +58,7 @@ export default function Plans() {
         <div className="mb-12 text-center md:mb-16">
           <Reveal>
             <p className="eyebrow mb-6 inline-flex items-center gap-3">
-              <span className="grid h-6 w-6 place-items-center bg-carbon text-[10px] tracking-normal text-lime">03</span> Planes y membresías
+              <span aria-hidden className="h-px w-10 bg-current opacity-60" /> Planes y membresías
             </p>
           </Reveal>
           <h2 className="display text-[clamp(2.8rem,7vw,7rem)]">

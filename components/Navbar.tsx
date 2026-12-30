@@ -119,7 +119,6 @@ export default function Navbar() {
                   transition={{ delay: 0.25 + i * 0.06 }}
                 >
                   <a href={l.href} onClick={() => setOpen(false)} className="display flex items-baseline gap-4 text-5xl text-white hover:text-lime">
-                    <span className="font-condensed text-sm text-lime">0{i + 1}</span>
                     {l.label}
                   </a>
                 </motion.li>

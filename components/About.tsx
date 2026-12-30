@@ -33,7 +33,7 @@ export default function About() {
           <div className="lg:col-span-6 lg:pt-10">
             <Reveal>
               <p className="eyebrow mb-6 flex items-center gap-3">
-                <span className="grid h-6 w-6 place-items-center bg-carbon text-[10px] tracking-normal text-lime">01</span> Nosotros
+                <span aria-hidden className="h-px w-10 bg-current opacity-60" /> Nosotros
               </p>
             </Reveal>
             <h2 className="display text-[clamp(2.8rem,6.4vw,6rem)]">
@@ -64,7 +64,6 @@ export default function About() {
             <Reveal as="li" key={b.title} delay={i * 0.08} className="group relative border-b border-carbon/15 py-8 sm:px-6 lg:border-b-0 lg:border-r last:border-r-0">
               <span className="absolute inset-x-0 top-0 h-0 bg-[linear-gradient(160deg,#1d1e20,#0b0b0c)] transition-all duration-500 group-hover:h-full" aria-hidden />
               <div className="relative transition-colors duration-500 group-hover:text-white">
-                <span className="font-condensed text-sm font-bold text-carbon/40 transition-colors group-hover:text-lime">0{i + 1}</span>
                 <h3 className="display mt-4 text-3xl">{b.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed opacity-70">{b.text}</p>
               </div>

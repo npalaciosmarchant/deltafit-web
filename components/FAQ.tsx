@@ -13,7 +13,7 @@ export default function FAQ() {
         <div className="lg:col-span-5">
           <Reveal>
             <p className="eyebrow mb-6 flex items-center gap-3 text-white/60">
-              <span className="grid h-6 w-6 place-items-center bg-lime text-[10px] tracking-normal text-carbon">06</span> Preguntas frecuentes
+              <span aria-hidden className="h-px w-10 bg-current opacity-60" /> Preguntas frecuentes
             </p>
           </Reveal>
           <h2 className="display text-[clamp(2.8rem,6vw,6rem)]">
@@ -41,7 +41,6 @@ export default function FAQ() {
                     className="group flex w-full items-center justify-between gap-6 py-6 text-left md:py-7"
                   >
                     <span className="flex items-baseline gap-5">
-                      <span className="font-condensed text-sm font-bold text-lime">0{i + 1}</span>
                       <span className={`font-condensed text-xl font-semibold uppercase tracking-wide transition-colors md:text-2xl ${isOpen ? "text-lime" : "group-hover:text-lime"}`}>{f.q}</span>
                     </span>
                     <span className={`relative grid h-10 w-10 shrink-0 place-items-center border transition-colors duration-300 ${isOpen ? "border-lime bg-lime text-carbon" : "border-white/25"}`} aria-hidden>

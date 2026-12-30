@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="mb-20 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="eyebrow mb-6 flex items-center gap-3 text-white/60">
-              <span className="grid h-6 w-6 place-items-center bg-lime text-[10px] tracking-normal text-carbon">07</span> Cómo llegar
+              <span aria-hidden className="h-px w-10 bg-current opacity-60" /> Cómo llegar
             </p>
             <h2 className="display text-[clamp(2.6rem,5.5vw,5.5rem)]">
               Te esperamos en <span className="text-metal">Delta Fit.</span>

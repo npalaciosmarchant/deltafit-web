@@ -36,7 +36,7 @@ export default function Community() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-10 xl:px-20">
         <Reveal>
           <p className="eyebrow mb-6 flex items-center gap-3">
-            <span className="grid h-6 w-6 place-items-center bg-carbon text-[10px] tracking-normal text-lime">05</span> Comunidad Delta Fit
+            <span aria-hidden className="h-px w-10 bg-current opacity-60" /> Comunidad Delta Fit
           </p>
         </Reveal>
         <h2 className="display text-[clamp(2.6rem,6.5vw,6.5rem)]">

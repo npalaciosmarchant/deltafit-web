@@ -13,7 +13,7 @@ export default function Programs() {
           <div>
             <Reveal>
               <p className="eyebrow mb-6 flex items-center gap-3 text-white/60">
-                <span className="grid h-6 w-6 place-items-center bg-white text-[10px] tracking-normal text-carbon">02</span> Entrenamientos
+                <span aria-hidden className="h-px w-10 bg-current opacity-60" /> Entrenamientos
               </p>
             </Reveal>
             <h2 className="display text-[clamp(2.8rem,7vw,7rem)]">
@@ -49,10 +49,6 @@ export default function Programs() {
                 <div className="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent transition-opacity duration-500" />
                 <div className="absolute inset-0 bg-[radial-gradient(70%_50%_at_50%_0%,rgba(255,255,255,0.28),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 transition group-hover:ring-white/40" />
-
-                <span className="display absolute right-5 top-4 text-6xl text-outline-white opacity-40 transition-all duration-500 group-hover:opacity-100 md:text-7xl" style={{ WebkitTextStroke: "1px #fff" }}>
-                  0{i + 1}
-                </span>
 
                 <div className="relative">
                   <span className="mb-4 block h-[3px] w-10 bg-[linear-gradient(90deg,#fff,#9ca1a8)] transition-all duration-500 group-hover:w-20" />
