@@ -9,15 +9,15 @@ type Props = {
   as?: "div" | "li" | "article";
 };
 
-export default function Reveal({ children, className, delay = 0, y = 40, as = "div" }: Props) {
+export default function Reveal({ children, className, delay = 0, y = 28, as = "div" }: Props) {
   const Comp = motion[as];
   return (
     <Comp
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.55, delay: Math.min(delay, 0.2), ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </Comp>
@@ -37,7 +37,7 @@ export function MaskLines({ lines, className, lineClassName, delay = 0, animateO
     <motion.span
       className={`block ${className ?? ""}`}
       initial="hidden"
-      {...(animateOnMount ? { animate: "show" } : { whileInView: "show", viewport: { once: true, margin: "-60px" } })}
+      {...(animateOnMount ? { animate: "show" } : { whileInView: "show", viewport: { once: true, amount: 0.1 } })}
     >
       {lines.map((line, i) => (
         <span key={i} className="-mt-[0.14em] block overflow-hidden pt-[0.14em] pb-[0.04em]">
@@ -45,7 +45,7 @@ export function MaskLines({ lines, className, lineClassName, delay = 0, animateO
             className={`block ${lineClassName ?? ""}`}
             variants={{
               hidden: { y: "110%" },
-              show: { y: 0, transition: { duration: 0.9, delay: delay + i * 0.12, ease: [0.22, 1, 0.36, 1] } },
+              show: { y: 0, transition: { duration: 0.65, delay: delay + i * 0.08, ease: [0.22, 1, 0.36, 1] } },
             }}
           >
             {line}

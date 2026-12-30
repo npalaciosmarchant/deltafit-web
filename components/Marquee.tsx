@@ -17,7 +17,7 @@ export default function Marquee({ variant = "lime", reverse = false, className =
     </div>
   );
   return (
-    <div className={`overflow-hidden py-5 md:py-6 ${variant === "lime" ? "bg-lime text-carbon" : "bg-carbon text-white"} ${className}`}>
+    <div className={`overflow-hidden py-5 md:py-6 ${variant === "lime" ? "bg-[image:var(--steel-brushed)] text-carbon shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)]" : "bg-carbon text-white"} ${className}`}>
       <div className={`flex w-max ${reverse ? "animate-marquee-rev" : "animate-marquee"}`}>
         {row(false)}
         {row(true)}

@@ -16,9 +16,10 @@ export default function Motivation() {
     <section ref={ref} aria-label="Mensaje Delta Fit" className="relative overflow-hidden">
       <div className="relative flex min-h-[90svh] items-center">
         <motion.div style={{ y }} className="absolute inset-[-15%_0]">
-          <Photo src={photos.motivation} alt="" sizes="100vw" className="grayscale" />
+          <Photo src={photos.motivation} alt="" sizes="100vw" className="cine" />
         </motion.div>
-        <div className="absolute inset-0 bg-carbon/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-carbon/85 via-carbon/55 to-carbon/25" />
+        <div className="absolute inset-0 bg-[radial-gradient(40%_50%_at_80%_40%,rgba(255,255,255,0.14),transparent)]" />
         <div className="grain absolute inset-0" />
 
         <div className="relative mx-auto w-full max-w-[1440px] px-5 py-32 md:px-10 xl:px-20">
@@ -27,8 +28,8 @@ export default function Motivation() {
               lines={[
                 <>No compitas</>,
                 <>con <span className="text-outline-white">nadie.</span></>,
-                <span key="c" className="text-lime">Supera tu</span>,
-                <span key="d" className="text-lime">propia versión.</span>,
+                <span key="c" className="text-metal">Supera tu</span>,
+                <span key="d" className="text-metal">propia versión.</span>,
               ]}
             />
           </motion.h2>

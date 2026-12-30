@@ -56,7 +56,7 @@ export const photos = {
 export const heroVideos = {
   sources: ["/videos/hero-6.mp4", "/videos/hero-1.mp4", "/videos/hero-2.mp4", "/videos/hero-3.mp4", "/videos/hero-4.mp4", "/videos/hero-5.mp4"],
   poster: "/videos/hero-poster.jpg",
-  blur: 6, // difuminado en px (0 = nítido)
+  blur: 2, // difuminado en px (0 = nítido)
 };
 
 export const programs = [

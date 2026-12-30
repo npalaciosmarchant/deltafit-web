@@ -13,11 +13,13 @@ export default function FinalCTA() {
   const r2 = useTransform(scrollYProgress, [0, 1], [15, -30]);
 
   return (
-    <section ref={ref} aria-label="Únete a Delta Fit" className="relative overflow-hidden bg-lime py-28 text-carbon md:py-40">
+    <section ref={ref} aria-label="Únete a Delta Fit" className="relative overflow-hidden bg-[image:var(--steel-brushed)] py-28 text-carbon md:py-40">
+      <div aria-hidden className="pointer-events-none absolute inset-0 tex-diagonal-dark" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_30%_30%,rgba(255,255,255,0.9),transparent_70%)]" />
       <motion.div style={{ rotate: r1 }} className="pointer-events-none absolute -right-24 -top-24 w-[420px] text-carbon md:w-[620px]">
         <DeltaSolid />
       </motion.div>
-      <motion.div style={{ rotate: r2 }} className="pointer-events-none absolute -bottom-10 left-[6%] w-40 text-carbon/40 md:w-64">
+      <motion.div style={{ rotate: r2 }} className="pointer-events-none absolute -bottom-24 left-[2%] w-40 text-carbon/25 md:w-64">
         <DeltaOutline stroke={2} />
       </motion.div>
 
@@ -36,11 +38,11 @@ export default function FinalCTA() {
               href={waLink("Hola Delta Fit, quiero ser parte de la comunidad.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-4 overflow-hidden bg-carbon px-8 py-5 font-condensed text-lg font-bold uppercase tracking-[0.12em] text-white md:text-xl"
+              className="btn-dark group relative inline-flex items-center gap-4 overflow-hidden px-8 py-5 font-condensed text-lg font-bold uppercase tracking-[0.12em] text-white md:text-xl"
             >
               <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 group-hover:translate-x-0" aria-hidden />
               <span className="relative transition-colors group-hover:text-carbon">Quiero ser parte de Delta Fit</span>
-              <Arrow className="relative h-5 w-5 text-lime transition-all group-hover:rotate-45 group-hover:text-carbon" />
+              <Arrow className="relative h-5 w-5 text-silver transition-all group-hover:rotate-45 group-hover:text-carbon" />
             </a>
           </Reveal>
         </div>

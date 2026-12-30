@@ -2,10 +2,13 @@
 @source not "../app-socios"; /* la app de socios tiene sus propios estilos */
 
 @theme {
-  --color-carbon: #111111;
-  --color-graphite: #252525;
-  --color-lime: #bdbdbd;
-  --color-mist: #f2f2f2;
+  /* Paleta institucional: solo negro, blanco y grises (Industrial Athletic Premium) */
+  --color-carbon: #0b0b0c;   /* negro intenso */
+  --color-graphite: #1d1e20; /* gris grafito */
+  --color-steel: #6e7277;    /* gris acero */
+  --color-silver: #c8ccd2;   /* plata */
+  --color-lime: #e3e6ea;     /* acento: plata luminosa (nombre heredado) */
+  --color-mist: #f3f3f1;     /* blanco humo */
 
   --font-display: "Anton", "Oswald", Impact, sans-serif;
   --font-condensed: "Barlow Condensed", "Oswald", sans-serif;
@@ -88,7 +91,7 @@ body {
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  .mark-lime { background: linear-gradient(transparent 18%, var(--color-lime) 18%, var(--color-lime) 96%, transparent 96%); }
+  .mark-lime { background: linear-gradient(transparent 18%, var(--color-carbon) 18%, var(--color-carbon) 96%, transparent 96%); color: #fff; }
   .mark-dark { background: linear-gradient(transparent 18%, var(--color-carbon) 18%, var(--color-carbon) 96%, transparent 96%); }
   .vertical-text {
     writing-mode: vertical-rl;
@@ -96,7 +99,115 @@ body {
   }
 }
 
+/* ---------- Industrial Athletic Premium ---------- */
+:root {
+  --metal: linear-gradient(115deg, #ffffff 0%, #d4d7dc 28%, #f7f8f9 46%, #a9aeb5 70%, #eef0f2 100%);
+  --metal-dark: linear-gradient(115deg, #2a2b2e 0%, #121214 40%, #303236 62%, #0e0e10 100%);
+  --steel-brushed: linear-gradient(180deg, #eceef0 0%, #c9cdd2 55%, #dfe2e6 100%);
+}
+
+@layer utilities {
+  /* Texto metálico */
+  .text-metal {
+    background: var(--metal);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Botón principal: plata luminosa con brillo que cruza al pasar el cursor */
+  .btn-primary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--metal);
+    background-size: 220% 100%;
+    background-position: 0% 0;
+    color: var(--color-carbon);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.6) inset, 0 10px 30px -12px rgba(255,255,255,0.45);
+    transition: background-position .6s ease, box-shadow .35s ease, transform .35s ease;
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.95) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform .7s ease;
+  }
+  .btn-primary:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 0 0 1px #fff inset, 0 16px 40px -10px rgba(255,255,255,0.6); }
+  .btn-primary:hover::after { transform: translateX(120%); }
+  /* Botón principal sobre fondo claro: negro con brillo plateado */
+  .btn-dark {
+    position: relative;
+    overflow: hidden;
+    background: var(--metal-dark);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 12px 30px -14px rgba(0,0,0,0.6);
+    transition: transform .35s ease, box-shadow .35s ease, color .3s;
+  }
+  .btn-dark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform .7s ease;
+  }
+  .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,0.25) inset, 0 18px 36px -14px rgba(0,0,0,0.7); }
+  .btn-dark:hover::after { transform: translateX(120%); }
+  /* Botón secundario: contorno con vidrio */
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    transition: background .35s, color .35s, border-color .35s;
+  }
+  .btn-ghost:hover { background: #fff; color: var(--color-carbon); border-color: #fff; }
+
+  /* Borde plateado degradado */
+  .border-silver {
+    position: relative;
+  }
+  .border-silver::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    background: linear-gradient(140deg, #ffffff, #7d828a 35%, #f2f3f5 55%, #5c6066 80%, #d9dce0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Texturas */
+  .tex-diagonal {
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 22px);
+  }
+  .tex-diagonal-dark {
+    background-image: repeating-linear-gradient(135deg, rgba(11,11,12,0.045) 0 1px, transparent 1px 22px);
+  }
+  .tex-delta {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='62' viewBox='0 0 72 62'%3E%3Cpath d='M6 6h60L36 56z' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+  .glow-top {
+    background-image: radial-gradient(60% 50% at 50% 0%, rgba(255,255,255,0.10), transparent 70%);
+  }
+  .glow-left {
+    background-image: radial-gradient(45% 60% at 0% 40%, rgba(255,255,255,0.08), transparent 70%);
+  }
+  /* Tratamiento cinematográfico de fotos y videos (mantiene color natural) */
+  .cine {
+    filter: brightness(1.06) contrast(1.12) saturate(0.92);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-dark, .btn-primary::after, .btn-dark::after { transition: none; }
+  .btn-primary:hover, .btn-dark:hover { transform: none; }
   html { scroll-behavior: auto; }
   .animate-marquee,
   .animate-marquee-rev { animation: none; }

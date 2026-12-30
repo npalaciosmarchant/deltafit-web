@@ -15,7 +15,7 @@ export default function Footer() {
               <span className="grid h-6 w-6 place-items-center bg-lime text-[10px] tracking-normal text-carbon">07</span> Cómo llegar
             </p>
             <h2 className="display text-[clamp(2.6rem,5.5vw,5.5rem)]">
-              Te esperamos en <span className="text-lime">Delta Fit.</span>
+              Te esperamos en <span className="text-metal">Delta Fit.</span>
             </h2>
             <address className="mt-8 not-italic">
               <span className="display block text-3xl">{c.address}</span>
@@ -26,7 +26,7 @@ export default function Footer() {
               href={c.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-3 bg-lime px-7 py-4 font-condensed text-lg font-bold uppercase tracking-[0.12em] text-carbon transition hover:bg-white"
+              className="btn-primary mt-8 inline-flex items-center gap-3 px-7 py-4 font-condensed text-lg font-bold uppercase tracking-[0.12em]"
             >
               Abrir en Google Maps
             </a>

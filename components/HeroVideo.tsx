@@ -23,7 +23,7 @@ export default function HeroVideo({ className = "" }: { className?: string }) {
 
   const next = () => setActive((i) => (i + 1) % sources.length);
 
-  const style = { filter: `blur(${blur}px) grayscale(30%) contrast(1.1)`, transform: `scale(${blur ? 1.08 : 1})` };
+  const style = { filter: `blur(${blur}px) brightness(1.12) contrast(1.12) saturate(0.9)`, transform: `scale(${blur ? 1.04 : 1})` };
 
   if (reduced) {
     // eslint-disable-next-line @next/next/no-img-element

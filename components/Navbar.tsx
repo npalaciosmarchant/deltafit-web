@@ -42,7 +42,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled && !open ? "bg-carbon/80 py-3 backdrop-blur-xl border-b border-white/5" : "py-5"
+        scrolled && !open ? "bg-carbon/85 py-3 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.8)]" : "py-5 bg-gradient-to-b from-carbon/70 to-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-5 md:px-10" aria-label="Principal">
@@ -77,11 +77,11 @@ export default function Navbar() {
         <div className="relative z-10 flex items-center gap-3">
           <a
             href="#planes"
-            className="hidden bg-lime px-5 py-2.5 font-condensed text-[15px] font-bold uppercase tracking-[0.12em] text-carbon transition hover:bg-white sm:inline-block"
+            className="btn-primary hidden px-5 py-2.5 font-condensed text-[15px] font-bold uppercase tracking-[0.12em] sm:inline-block"
           >
             Únete ahora
           </a>
-          <AccessLink className="inline-flex min-h-11 items-center border border-white/30 px-4 font-condensed text-[15px] font-bold uppercase tracking-[0.12em] transition hover:border-lime hover:text-lime sm:px-5" onOpen={() => setOpen(false)}>
+          <AccessLink className="btn-ghost inline-flex min-h-11 items-center px-4 font-condensed text-[15px] font-bold uppercase tracking-[0.12em] sm:px-5" onOpen={() => setOpen(false)}>
             Acceso
           </AccessLink>
           <button
@@ -128,7 +128,7 @@ export default function Navbar() {
             <a
               href="#planes"
               onClick={() => setOpen(false)}
-              className="block bg-lime py-4 text-center font-condensed text-lg font-bold uppercase tracking-[0.14em] text-carbon"
+              className="btn-primary block py-4 text-center font-condensed text-lg font-bold uppercase tracking-[0.14em] text-carbon"
             >
               Únete ahora
             </a>

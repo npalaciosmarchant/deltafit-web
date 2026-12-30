@@ -15,7 +15,7 @@ export default function WhatsAppButton() {
       transition={{ delay: 1.8, type: "spring", stiffness: 260, damping: 18 }}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.95 }}
-      className="group fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-lime text-carbon shadow-lg shadow-black/40 md:bottom-8 md:right-8 md:h-16 md:w-16"
+      className="group fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[image:var(--metal)] text-carbon shadow-lg shadow-black/40 ring-1 ring-white/70 md:bottom-8 md:right-8 md:h-16 md:w-16"
     >
       <span className="absolute inset-0 animate-ping rounded-full bg-lime opacity-30 motion-reduce:hidden" aria-hidden />
       <WhatsAppIcon className="relative h-7 w-7 md:h-8 md:w-8" />

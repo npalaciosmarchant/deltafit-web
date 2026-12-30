@@ -17,7 +17,7 @@ export default function FAQ() {
             </p>
           </Reveal>
           <h2 className="display text-[clamp(2.8rem,6vw,6rem)]">
-            <MaskLines lines={["Resolvemos", <span key="b" className="text-lime">tus dudas.</span>]} />
+            <MaskLines lines={["Resolvemos", <span key="b" className="text-metal">tus dudas.</span>]} />
           </h2>
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-sm text-white/60">¿No encuentras lo que buscas? Escríbenos y te respondemos a la brevedad.</p>
